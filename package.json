@@ -1,0 +1,7 @@
+{
+  "name": "kzshxm-site",
+  "private": true,
+  "type": "module",
+  "description": "Troy “Kushim” Bacon / KZSHXM portfolio: static site plus three Vercel functions.",
+  "engines": { "node": ">=18" }
+}

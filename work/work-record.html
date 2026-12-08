@@ -1,0 +1,938 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found]){display:none!important}</style></head><body>
+<title>KZSHXM Work Record</title>
+<!--
+  DESIGN DIRECTION (stated once, inherited deliberately):
+  This page is art-directed in the same visual language as the work it describes —
+  the "Concrete at Vitrine density" system built for the B3RC Desk dashboard.
+  Warm olive-black ground, warm bone ink, hairline borders, tabular numerals,
+  and the house rule that colour is only spent on meaning: amber appears on the
+  thesis, on receipts, and on judgment calls, and nowhere else.
+  The page looks like the work so that the claim about creative direction is
+  demonstrated by continuity rather than asserted in a paragraph.
+
+  Explicitly REJECTED: the generic portfolio hero, the logo wall, testimonials,
+  a skills-with-percentage-bars section, stock photography, gradient meshes,
+  "passionate full-stack developer & creative" as a self-description, and any
+  figure rounded in the author's favour.
+
+  STRUCTURAL DEVICE: every factual claim carries an inline receipt citing the
+  file and line where it can be verified. That is not ornament — it encodes
+  something true about each claim, which is that you do not have to believe it.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+
+<style>
+  /* ---------------------------------------------------------------
+     TOKENS — dark-first by design; the complete palette is declared
+     here, then swapped consistently for light in both directions.
+     --------------------------------------------------------------- */
+  :root {
+    --ground:   #0a0a09;
+    --panel:    #131311;
+    --panel-2:  #191917;
+    --line:     rgba(231, 226, 215, 0.085);
+    --line-2:   rgba(231, 226, 215, 0.17);
+    --ink:      #e7e2d7;
+    --ink-dim:  #948d7f;
+    --ink-faint:#6e6860;
+    --accent:   #c9a227;
+    --accent-dim: rgba(201, 162, 39, 0.34);
+    --accent-wash: rgba(201, 162, 39, 0.055);
+    --pass:     #8fb57a;
+    --block:    #c45a42;
+    --diagram:  #b88e1e;
+
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --cond: "IBM Plex Sans Condensed", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+
+    --maxw: 1200px;
+    --measure: 36.5rem;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --ground:   #efece4;
+      --panel:    #f8f6f1;
+      --panel-2:  #fbfaf6;
+      --line:     rgba(26, 24, 18, 0.13);
+      --line-2:   rgba(26, 24, 18, 0.26);
+      --ink:      #1a1812;
+      --ink-dim:  #5c5749;
+      --ink-faint:#837d6d;
+      --accent:   #86661a;
+      --accent-dim: rgba(134, 102, 26, 0.4);
+      --accent-wash: rgba(134, 102, 26, 0.06);
+      --pass:     #3d6a41;
+      --block:    #9a3a24;
+      --diagram:  #8a6716;
+    }
+  }
+
+  :root[data-theme="light"] {
+    --ground:   #efece4;
+    --panel:    #f8f6f1;
+    --panel-2:  #fbfaf6;
+    --line:     rgba(26, 24, 18, 0.13);
+    --line-2:   rgba(26, 24, 18, 0.26);
+    --ink:      #1a1812;
+    --ink-dim:  #5c5749;
+    --ink-faint:#837d6d;
+    --accent:   #86661a;
+    --accent-dim: rgba(134, 102, 26, 0.4);
+    --accent-wash: rgba(134, 102, 26, 0.06);
+    --pass:     #3d6a41;
+    --block:    #9a3a24;
+    --diagram:  #8a6716;
+  }
+
+  /* ---------------------------------------------------------------
+     BASE
+     --------------------------------------------------------------- */
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 17.5px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .shell {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  .col { max-width: var(--measure); }
+
+  a { color: var(--ink); text-decoration-color: var(--accent-dim); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--accent); }
+  a:focus-visible,
+  .rcpt:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  p { margin: 0 0 1.05em; }
+  p:last-child { margin-bottom: 0; }
+  strong { font-weight: 500; color: var(--ink); }
+  em { font-style: italic; }
+
+  /* ---------------------------------------------------------------
+     TYPE ROLES
+     --------------------------------------------------------------- */
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--cond);
+    font-weight: 700;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+    margin: 0;
+    line-height: 1.07;
+  }
+
+  h1 { font-size: clamp(2.5rem, 6.2vw, 4.05rem); }
+  h2 { font-size: clamp(1.85rem, 4vw, 2.5rem); }
+  h3 {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    line-height: 1.4;
+  }
+
+  /* ---------------------------------------------------------------
+     RECEIPT — the page's structural device
+     --------------------------------------------------------------- */
+  .rcpt {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 0.005em;
+    color: var(--accent);
+    background: var(--accent-wash);
+    border: 1px solid var(--accent-dim);
+    border-radius: 3px;
+    padding: 1px 5px;
+    white-space: nowrap;
+    cursor: help;
+    position: relative;
+    top: -1px;
+  }
+
+  /* ---------------------------------------------------------------
+     MASTHEAD
+     --------------------------------------------------------------- */
+  .masthead {
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+  }
+  .masthead-in {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 32px;
+    align-items: baseline;
+    padding: 17px 0;
+  }
+  .wordmark {
+    font-family: var(--cond);
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    margin-right: auto;
+  }
+  .masthead .meta {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    color: var(--ink-faint);
+  }
+  .masthead .meta b { color: var(--pass); font-weight: 500; }
+
+  /* ---------------------------------------------------------------
+     HERO
+     --------------------------------------------------------------- */
+  .hero { padding: 76px 0 60px; }
+  .hero .eyebrow { margin-bottom: 26px; }
+  .hero h1 { margin-bottom: 30px; max-width: 24ch; }
+  .hero .lede {
+    font-size: 20.5px;
+    line-height: 1.56;
+    color: var(--ink-dim);
+    max-width: var(--measure);
+  }
+  .hero .lede strong { color: var(--ink); font-weight: 500; }
+  .thesis {
+    margin-top: 32px;
+    padding-left: 19px;
+    border-left: 2px solid var(--accent);
+    font-family: var(--cond);
+    font-weight: 600;
+    font-size: clamp(1.1rem, 2.3vw, 1.32rem);
+    line-height: 1.32;
+    letter-spacing: -0.005em;
+    color: var(--accent);
+    max-width: 30ch;
+  }
+
+  /* ---------------------------------------------------------------
+     TAPE — dense metric strip, borrowed from the dashboard
+     --------------------------------------------------------------- */
+  .tape {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+  }
+  .tape-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .tape-cell {
+    padding: 20px 24px 19px;
+    border-left: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .tape-cell:first-child { border-left: 0; padding-left: 0; }
+  .tape-cell .v {
+    font-family: var(--mono);
+    font-size: 23px;
+    font-weight: 400;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.015em;
+  }
+  .tape-cell .v small { font-size: 13.5px; color: var(--ink-faint); letter-spacing: 0; }
+  .tape-cell .n {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.055em;
+    color: var(--ink-faint);
+    line-height: 1.45;
+  }
+  @media (max-width: 860px) {
+    .tape-grid { grid-template-columns: repeat(2, 1fr); }
+    .tape-cell { padding: 17px 18px; border-left: 1px solid var(--line); }
+    .tape-cell:first-child { padding-left: 18px; border-left: 1px solid var(--line); }
+    .tape-cell:nth-child(1), .tape-cell:nth-child(2) { border-bottom: 1px solid var(--line); }
+    .tape-cell:nth-child(odd) { border-left: 0; padding-left: 0; }
+  }
+
+  /* ---------------------------------------------------------------
+     BODY GRID + RAIL
+     --------------------------------------------------------------- */
+  .body-grid { display: block; }
+  @media (min-width: 1040px) {
+    .body-grid {
+      display: grid;
+      grid-template-columns: 172px minmax(0, 1fr);
+      gap: 64px;
+      align-items: start;
+    }
+  }
+
+  .rail { display: none; }
+  @media (min-width: 1040px) {
+    .rail {
+      display: block;
+      position: sticky;
+      top: 44px;
+      padding-top: 72px;
+    }
+  }
+  .rail ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .rail li { border-top: 1px solid var(--line); }
+  .rail li:last-child { border-bottom: 1px solid var(--line); }
+  .rail a {
+    display: block;
+    padding: 11px 0;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    text-decoration: none;
+    line-height: 1.4;
+  }
+  .rail a:hover { color: var(--accent); }
+  .rail .note {
+    margin-top: 22px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    line-height: 1.6;
+    color: var(--ink-faint);
+  }
+
+  /* ---------------------------------------------------------------
+     CASE STUDIES
+     --------------------------------------------------------------- */
+  .case {
+    padding: 72px 0 8px;
+    border-top: 1px solid var(--line);
+  }
+  .case:first-of-type { border-top: 0; }
+  .case-head { margin-bottom: 38px; }
+  .case-head .eyebrow { margin-bottom: 15px; }
+  .case-head h2 { margin-bottom: 16px; max-width: 26ch; }
+  .case-head .sub {
+    font-size: 19px;
+    color: var(--ink-dim);
+    max-width: var(--measure);
+    margin: 0;
+  }
+
+  .block { margin-bottom: 34px; max-width: var(--measure); }
+  .block > h3 { margin-bottom: 11px; }
+
+  /* the judgment call carries the hierarchy — it is what is being sold */
+  .judgment {
+    max-width: var(--measure);
+    margin: 0 0 34px;
+    padding: 26px 28px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--accent);
+    border-radius: 0 4px 4px 0;
+  }
+  .judgment > h3 { color: var(--accent); margin-bottom: 13px; }
+
+  ul.plain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+  ul.plain li { padding-left: 21px; position: relative; color: var(--ink-dim); }
+  ul.plain li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 8px;
+    height: 1px;
+    background: var(--accent-dim);
+  }
+  ul.plain li b { color: var(--ink); font-weight: 500; }
+
+  .pull {
+    max-width: var(--measure);
+    margin: 0 0 34px;
+    font-family: var(--cond);
+    font-weight: 600;
+    font-size: clamp(1.28rem, 2.7vw, 1.6rem);
+    line-height: 1.26;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .pull .src {
+    display: block;
+    margin-top: 13px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .cost {
+    max-width: var(--measure);
+    margin: 0 0 20px;
+    padding: 22px 24px;
+    border: 1px dashed var(--line-2);
+    border-radius: 4px;
+    background: transparent;
+  }
+  .cost > h3 { margin-bottom: 11px; }
+  .cost p { color: var(--ink-dim); margin-bottom: 0; }
+
+  /* rejected list — set as a specimen of the direction itself */
+  .rejected {
+    max-width: var(--measure);
+    margin: 0 0 34px;
+    padding: 22px 24px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.78;
+    color: var(--ink-dim);
+    overflow-x: auto;
+  }
+  .rejected .k {
+    display: block;
+    font-size: 10.5px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--block);
+    margin-bottom: 9px;
+  }
+  .rejected s { color: var(--ink-faint); text-decoration-color: var(--line-2); }
+
+  /* swatch row for the semantic palette */
+  .swatches { display: flex; flex-wrap: wrap; gap: 0; max-width: var(--measure); margin: 0 0 34px; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+  .sw { flex: 1 1 0; min-width: 104px; padding: 14px 13px 13px; border-left: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; gap: 9px; }
+  .sw:first-child { border-left: 0; }
+  .sw .chip { height: 4px; border-radius: 2px; }
+  .sw .lbl { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); line-height: 1.5; }
+
+  /* ---------------------------------------------------------------
+     FIGURE
+     --------------------------------------------------------------- */
+  figure {
+    margin: 0 0 34px;
+    max-width: 40rem;
+  }
+  figure .frame {
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--panel);
+    padding: 22px 20px 14px;
+    overflow-x: auto;
+  }
+  figure svg { display: block; max-width: 100%; height: auto; color: var(--ink-dim); }
+  figcaption {
+    margin-top: 13px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.62;
+    color: var(--ink-faint);
+  }
+
+  /* ---------------------------------------------------------------
+     REFUSAL BLOCK — deliberately the loudest thing on the page,
+     mirroring the logic of the product page it describes
+     --------------------------------------------------------------- */
+  .refuse {
+    margin: 76px 0 0;
+    border-top: 1px solid var(--line-2);
+    padding-top: 56px;
+  }
+  .refuse h2 { max-width: 22ch; margin-bottom: 18px; }
+  .refuse .intro { max-width: var(--measure); color: var(--ink-dim); margin-bottom: 34px; }
+  .refuse-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    max-width: 44rem;
+  }
+  .refuse-list li {
+    background: var(--panel);
+    padding: 19px 22px;
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .refuse-list .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--block);
+    padding-top: 4px;
+    line-height: 1.5;
+  }
+  .refuse-list .txt { color: var(--ink-dim); font-size: 16.5px; line-height: 1.58; }
+  .refuse-list .txt b { color: var(--ink); font-weight: 500; }
+  @media (max-width: 620px) {
+    .refuse-list li { grid-template-columns: 1fr; gap: 8px; }
+    .refuse-list .tag { padding-top: 0; }
+  }
+
+  /* ---------------------------------------------------------------
+     FOOTER
+     --------------------------------------------------------------- */
+  footer {
+    margin-top: 80px;
+    border-top: 1px solid var(--line);
+    background: var(--panel);
+    padding: 50px 0 64px;
+  }
+  .foot-grid { display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: flex-start; }
+  .foot-col { min-width: 220px; }
+  .foot-col h3 { margin-bottom: 13px; }
+  .foot-col p { color: var(--ink-dim); font-size: 16.5px; max-width: 32rem; }
+  .foot-meta {
+    margin-top: 42px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--ink-faint);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 26px;
+    line-height: 1.6;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  }
+  html { scroll-behavior: smooth; }
+</style>
+
+<a href="../index.html#work" class="kz-back" style="position:fixed;left:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(14,13,11,.86);color:#efe9df;font:600 14px/1 Inter,system-ui,sans-serif;text-decoration:none;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 6px 20px rgba(0,0,0,.25)"><span aria-hidden="true">&larr;</span> KZSHXM portfolio</a><script>if(/embed/.test(location.hash)){var kb=document.querySelector(".kz-back");if(kb)kb.remove()}</script>
+<header class="masthead">
+  <div class="shell masthead-in">
+    <div class="wordmark">KZSHXM</div>
+    <div class="meta">Software&nbsp;· Positioning&nbsp;· Creative&nbsp;direction</div>
+    <div class="meta">Record compiled <b>2026-12-04</b></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="shell">
+    <p class="eyebrow">Work record — three case studies, one system</p>
+    <h1>One system, carried from engine to positioning to pixel.</h1>
+    <p class="lede">
+      Most portfolios ask you to take range on faith. This one gives you three case
+      studies drawn from a <strong>single live codebase</strong> — the engineering, the
+      market positioning, and the art direction — and footnotes every factual claim
+      with the file and line where you can check it yourself.
+    </p>
+    <p class="thesis">Including the two tests that are currently failing.</p>
+  </div>
+</section>
+
+<section class="tape">
+  <div class="shell">
+    <div class="tape-grid">
+      <div class="tape-cell">
+        <span class="v">1,513<small> / 1,515</small></span>
+        <span class="n">TESTS PASSING<br>pytest -q · 48.92s · 2026-12-04</span>
+      </div>
+      <div class="tape-cell">
+        <span class="v">53,786</span>
+        <span class="n">LINES OF PYTHON<br>110 modules in b3rc/</span>
+      </div>
+      <div class="tape-cell">
+        <span class="v">36,943</span>
+        <span class="n">LINES OF TESTS<br>101 files · near 1:1 with source</span>
+      </div>
+      <div class="tape-cell">
+        <span class="v">0</span>
+        <span class="n">BROKER ORDERS POSSIBLE<br>blocked by construction, not by policy</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="shell body-grid">
+
+  <nav class="rail" aria-label="Case studies">
+    <ol>
+      <li><a href="#dev">Software<br>development</a></li>
+      <li><a href="#marketing">Marketing</a></li>
+      <li><a href="#direction">Creative<br>direction</a></li>
+      <li><a href="#refuses">What this<br>page refuses</a></li>
+    </ol>
+    <p class="note">Read in order. The engineering is the hardest part to fake, so it earns the right to the softer claims that follow it.</p>
+  </nav>
+
+  <main>
+
+    <!-- ============================= CASE 01 ============================= -->
+    <article class="case" id="dev">
+      <div class="case-head">
+        <p class="eyebrow">Software development</p>
+        <h2>The dashboard that was lying</h2>
+        <p class="sub">A live trading dashboard that read perfectly fresh. The data behind it was six days old.</p>
+      </div>
+
+      <div class="block">
+        <h3>What was at stake</h3>
+        <p>
+          Nothing looked broken. The payload built in 49&nbsp;ms, every panel rendered, every
+          number was a real number — it was just a number from last Tuesday. This is the
+          worst class of failure in an operator tool: not an outage, which announces itself,
+          but a confident instrument reporting a stale world. Any decision taken on that
+          screen during a live market window would have been taken on fiction.
+        </p>
+      </div>
+
+      <div class="judgment">
+        <h3>The judgment call</h3>
+        <p>
+          The previous design had treated the pipeline as one step, and timed it as one step.
+          A 45-second timeout had been observed once and filed against "building the payload."
+          Measuring it properly showed three stages on three different clocks: the MT5 expert
+          advisor rewriting its export every 3&nbsp;s, a conversion step re-parsing 91 CSVs in
+          roughly 8.5&nbsp;s, and the payload build at 49&nbsp;ms. The 45 seconds belonged to the
+          conversion step, not the build.
+        </p>
+        <p>
+          <strong>Nothing in the repository or in launchd scheduled the middle stage.</strong>
+          A dashboard polling only the fast stage re-reads identical files forever and never
+          updates. So the fix was not a faster poll or a cache bust — it was recognising that
+          liveness lived in a stage nobody had scheduled, and that conflating the three had
+          cost the earlier design the one property it existed to provide.
+        </p>
+      </div>
+
+      <figure>
+        <div class="frame">
+          <svg viewBox="0 0 640 410" role="img" aria-label="Three-stage data chain: the MT5 expert advisor rewrites its export every 3 seconds, an unscheduled conversion step re-parses 91 CSVs in about 8.5 seconds, and the dashboard payload build reads them in 49 milliseconds. Because the middle stage was never scheduled, the dashboard re-read identical files and the data went six days stale.">
+            <defs>
+              <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"></path>
+              </marker>
+              <marker id="ar-hot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--diagram)"></path>
+              </marker>
+            </defs>
+
+            <!-- stage A -->
+            <rect x="30" y="18" width="280" height="46" rx="3" fill="none" stroke="currentColor" stroke-width="1"></rect>
+            <text x="170" y="46" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="currentColor">MT5 expert advisor</text>
+            <line x1="170" y1="64" x2="170" y2="116" stroke="currentColor" stroke-width="1" marker-end="url(#ar)"></line>
+            <text x="326" y="86" font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor">rewrites b3rc_bars.csv</text>
+            <text x="326" y="101" font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor">every 3s</text>
+
+            <!-- stage B -->
+            <rect x="30" y="116" width="280" height="46" rx="3" fill="none" stroke="currentColor" stroke-width="1"></rect>
+            <text x="170" y="144" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="currentColor">b3rc_bars.csv — bridge export</text>
+            <line x1="170" y1="162" x2="170" y2="214" stroke="var(--diagram)" stroke-width="1.6" marker-end="url(#ar-hot)"></line>
+            <text x="326" y="178" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--diagram)">sync_snapshot re-parses 91 CSVs</text>
+            <text x="326" y="193" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--diagram)">~8.5s — NEVER SCHEDULED</text>
+            <text x="326" y="208" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--diagram)">so this hop never ran</text>
+
+            <!-- stage C -->
+            <rect x="30" y="214" width="280" height="46" rx="3" fill="none" stroke="var(--diagram)" stroke-width="1.6"></rect>
+            <text x="170" y="236" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="currentColor">data/mt5_live/ — 91 CSVs</text>
+            <text x="170" y="252" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--diagram)">frozen 6 days</text>
+            <line x1="170" y1="260" x2="170" y2="312" stroke="currentColor" stroke-width="1" marker-end="url(#ar)"></line>
+            <text x="326" y="282" font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor">build_desk_payload reads</text>
+            <text x="326" y="297" font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor">49ms — polled happily</text>
+
+            <!-- stage D -->
+            <rect x="30" y="312" width="280" height="46" rx="3" fill="none" stroke="currentColor" stroke-width="1"></rect>
+            <text x="170" y="340" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="currentColor">B3RC Desk dashboard</text>
+            <text x="326" y="336" font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor">reported "fresh"</text>
+
+            <line x1="30" y1="382" x2="610" y2="382" stroke="currentColor" stroke-width="1" opacity="0.28"></line>
+            <text x="30" y="400" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity="0.75">The fast stage was healthy. The slow stage was absent. Only the slow stage carried liveness.</text>
+          </svg>
+        </div>
+        <figcaption>
+          The chain as measured, not as assumed. Timing the pipeline end-to-end as a single
+          step hid the fact that the stage carrying freshness was the one stage nothing ran.
+        </figcaption>
+      </figure>
+
+      <div class="block">
+        <h3>What shipped</h3>
+        <ul class="plain">
+          <li><b>A scheduled, flock-guarded refresh</b> on a ~30-second interval, so the conversion stage actually runs and the dashboard itself never has to convert.</li>
+          <li><b>Freshness bands re-cut from measured healthy lag</b> rather than the inherited 5/30-minute guesses, which would have parked a healthy system one minute from a warning — the last healthy payload sat at a bar age of 243 seconds.</li>
+          <li><b>Those bands shipped labelled <em>provisional</em></b>, because one observation window is not a measurement session, and a number that looks measured but isn't is how the first bug happened.</li>
+          <li><b>A read-only boundary</b>: the dashboard renders and never converts, so a display concern can't stall the data path.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h3>Evidence you can check</h3>
+        <ul class="plain">
+          <li><b>Safety as an invariant, not a rule in a document.</b> The live execution adapter raises on construction unconditionally <span class="rcpt" title="b3rc/execution.py:652 — class B3RCLiveExecutionAdapter; line 661 raises RuntimeError in __init__">b3rc/execution.py:661</span>, and the smoke command constructs it <em>on purpose</em> to prove it still raises, reporting <code>FAIL: live adapter constructed without raising</code> otherwise <span class="rcpt" title="b3rc/cli.py:2855 — _check_live_adapter_blocked() returns PASS only when RuntimeError is raised">b3rc/cli.py:2855</span> and failing the exit code when it doesn't <span class="rcpt" title="b3rc/cli.py:1007 — passed = passed and checks['live_adapter_blocked'] == 'PASS'">b3rc/cli.py:1007</span>. The guardrail is tested, not trusted.</li>
+          <li><b>A near 1:1 test-to-source ratio</b> — 36,943 lines across 101 test files against 53,786 lines across 110 modules — carried through a monolith-to-package migration held to golden-master parity, where any divergence is treated as a regression rather than an improvement.</li>
+          <li><b>1,513 of 1,515 tests passing</b> as of 2026-12-04, in 48.92&nbsp;s. The two failures are real and named in the refusals at the bottom of this page.</li>
+        </ul>
+      </div>
+
+      <div class="cost">
+        <h3>What it cost</h3>
+        <p>
+          The provisional bands are <em>still</em> provisional. They were inherited into a
+          second design before anyone re-cut them from a live session — which is precisely how
+          two builds end up disagreeing about what "red" means. The measurement is assigned and
+          scoped to the dashboard project, and it is not done. I would rather say that here than
+          let a reader assume the numbers were earned.
+        </p>
+      </div>
+    </article>
+
+    <!-- ============================= CASE 02 ============================= -->
+    <article class="case" id="marketing">
+      <div class="case-head">
+        <p class="eyebrow">Marketing &amp; positioning</p>
+        <h2>Selling the refusal</h2>
+        <p class="sub">How do you market a validation tool in a category where every competitor sells a backtest as if it were a track record?</p>
+      </div>
+
+      <div class="block">
+        <h3>What was at stake</h3>
+        <p>
+          The honest pitch is weaker than the dishonest one on every axis a buyer skims. A
+          competitor can show an equity curve; this product's entire purpose is to tell you
+          that your equity curve proves nothing yet. Compete on the same axis and you lose to
+          anyone willing to imply more than they know.
+        </p>
+      </div>
+
+      <div class="judgment">
+        <h3>The judgment call</h3>
+        <p>
+          Stop competing on the claim and compete on the refusal. In a market saturated with
+          proof, proof is not scarce — <strong>restraint is</strong>. So the section describing
+          what the software will not do became the loudest thing on the page, and the pitch
+          was rewritten to put the category itself on trial.
+        </p>
+      </div>
+
+      <p class="pull">
+        “Every product in this market sells a backtest as if it were a track record. This one
+        refuses to — and that refusal is the product.”
+        <span class="src">Live headline · site/index.html:287</span>
+      </p>
+
+      <div class="block">
+        <h3>What shipped</h3>
+        <ul class="plain">
+          <li><b>The positioning and the page</b>, built so the trust instrument — the list of things the product won't do — outranks the feature list <span class="rcpt" title="site/index.html:315 — section id='refuses', 'The trust instrument — what it refuses to do'">site/index.html:315</span>.</li>
+          <li><b>Buyer enablement engineered around first-run success.</b> The buyer's guide opens by having you run the self-check, and tells you the exact line to look for — <code>"live_adapter_blocked": "PASS"</code> — then says plainly: if it doesn't, stop, because "the build is not the one you paid for." The first thing the documentation does is teach you to verify the seller.</li>
+          <li><b>66-source landscape research</b> covering market, distribution and regulatory constraints, so the positioning answers the channel it has to survive.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h3>And then the part most people skip</h3>
+        <p>
+          The same work produced a readiness roadmap whose job is to <em>block its own
+          marketing</em>. Its verdict is in bold at the top: the engineering is far along, and
+          the product is not ready, <strong>because the gap is evidence, not code</strong>. It
+          then prints the exact shortfall rather than a vibe:
+        </p>
+        <ul class="plain">
+          <li><b>8 labelled training samples</b> against a floor of 30 <span class="rcpt" title="b3rc/learning/signal.py:26 — DEFAULT_MIN_SAMPLE = 30">b3rc/learning/signal.py:26</span></li>
+          <li><b>7 resolved forward-test setups</b> against the same floor of 30 <span class="rcpt" title="b3rc/forward.py:72 — DEFAULT_MIN_SAMPLE_FOR_VERDICT = 30">b3rc/forward.py:72</span></li>
+          <li><b>1 day of review tickets</b> against a gate of 4 weeks <span class="rcpt" title="b3rc/reconciliation.py:162 — minimum_required_weeks: int = 4">b3rc/reconciliation.py:162</span></li>
+          <li><b>21 of 30 emitted signals flagged as duplicate emissions</b> — so the count is inflated, and the pipeline is "generating <em>volume</em>, not independent evidence"</li>
+        </ul>
+        <p style="margin-top:1.05em">
+          The repository's own README now carries the instruction to read that roadmap
+          <em>before making any commercial claim about the code</em>. That is a marketer
+          building the brake and handing over the pedal.
+        </p>
+      </div>
+
+      <div class="cost">
+        <h3>What it cost</h3>
+        <p>
+          Revenue, for now — deliberately. A launch was available and was not taken, because
+          the only durable asset in a category this noisy is being the one source a buyer
+          didn't have to discount. That is a bet with a real price, and I would make it again;
+          but it is a bet, not a certainty, and anyone hiring me for growth should know which
+          way I lean when the two conflict.
+        </p>
+      </div>
+    </article>
+
+    <!-- ============================= CASE 03 ============================= -->
+    <article class="case" id="direction">
+      <div class="case-head">
+        <p class="eyebrow">Creative direction</p>
+        <h2>Direction by exclusion</h2>
+        <p class="sub">Two surfaces, one product: a public page that has to earn trust in ten seconds, and an operator dashboard read under time pressure inside a live market window.</p>
+      </div>
+
+      <div class="judgment">
+        <h3>The judgment call</h3>
+        <p>
+          State the direction once, then define it by what it refuses. A mood board decays the
+          moment someone else touches the file; a rejection list survives, because it tells the
+          next person what <em>not</em> to reach for when they are tired. So the direction was
+          written into the top of the source file as a comment — which means the next developer
+          inherits the art direction, not just the CSS.
+        </p>
+      </div>
+
+      <div class="rejected">
+        <span class="k">Explicitly rejected — committed at site/index.html:9</span>
+        <s>crypto-bro grading</s> · <s>rocket / moon imagery</s> · <s>neon gradients</s> ·
+        <s>stock-photo traders shaking hands</s> · <s>countdown timers</s> ·
+        <s>testimonials</s> · <s>any equity curve presented as a result</s>
+      </div>
+
+      <div class="block">
+        <h3>The constraint that made it more than taste</h3>
+        <p>
+          No CDN, no web fonts, no images, no external requests of any kind. Everything inline.
+          The page renders offline and <strong>cannot phone home</strong>.
+        </p>
+        <p>
+          That is not a performance flourish. The product's pitch is that it runs on your
+          machine, holds no credentials and sends nothing anywhere — and a landing page making
+          that argument while quietly calling out to three analytics domains refutes itself in
+          the network tab. The honest version of the page had to be technically incapable of the
+          thing the copy disclaims. Ethics expressed as a build constraint.
+        </p>
+      </div>
+
+      <div class="block">
+        <h3>The operator surface: colour spent only on meaning</h3>
+        <p>
+          The dashboard runs a separate system — warm olive-black ground, bone ink, hairline
+          borders, tabular numerals, a tight 7.5-pixel tape row — chosen from three directions
+          mocked and reviewed in a browser rather than argued about in the abstract. Its
+          governing rule is that colour is never decorative:
+        </p>
+      </div>
+
+      <div class="swatches">
+        <div class="sw"><div class="chip" style="background:#8fb57a"></div><span class="lbl">Up / fresh</span></div>
+        <div class="sw"><div class="chip" style="background:#c97a63"></div><span class="lbl">Down</span></div>
+        <div class="sw"><div class="chip" style="background:#c9a227"></div><span class="lbl">Warning<br>outlined only</span></div>
+        <div class="sw"><div class="chip" style="background:#c45a42"></div><span class="lbl">Stale or<br>expired</span></div>
+      </div>
+
+      <div class="block">
+        <p>
+          Warnings are amber and <em>outlined</em> rather than filled, because a warning is a
+          transition or an unknown and not a blocker. That single decision is what lets red mean
+          exactly two things — staleness and expiry — so an operator glancing at the screen
+          mid-window never has to stop and ask which kind of red they are looking at. The
+          palette is a decision procedure, not a mood.
+        </p>
+        <p>
+          This page is set in that same system, on purpose. It is the only argument about taste
+          I am willing to make without evidence, so I would rather you simply look at it.
+        </p>
+      </div>
+
+      <div class="cost">
+        <h3>What it cost</h3>
+        <p>
+          The dashboard's density and its warm dark palette are tuned for one trained operator
+          at a desk during a known window — and that tuning does not transfer. It would need
+          real work to survive a general audience or a strict contrast audit, and presenting it
+          as a universal system would be overselling a deliberately narrow fit.
+        </p>
+      </div>
+    </article>
+
+    <!-- ============================= REFUSALS ============================= -->
+    <section class="refuse" id="refuses">
+      <h2>What this page refuses to claim</h2>
+      <p class="intro">
+        The work above argues that restraint is the scarce signal. It would be incoherent to
+        describe that work and then quietly round the figures in my favour, so here is the
+        other side of the ledger.
+      </p>
+      <ul class="refuse-list">
+        <li>
+          <span class="tag">No results</span>
+          <span class="txt"><b>No trading performance is claimed, implied, or available.</b> The strategy's edge is unproven, the repository says so in its own README, and nothing on this page should be read as a return, a track record, or a forecast.</span>
+        </li>
+        <li>
+          <span class="tag">No proof</span>
+          <span class="txt"><b>No client names, no testimonials, no logo wall.</b> There are none yet. The alternative was to invent them, and the first sceptical question would have unravelled all three case studies above.</span>
+        </li>
+        <li>
+          <span class="tag">Two reds</span>
+          <span class="txt"><b>Two tests are failing right now</b> — <code>test_desk_payload.py::test_call_stands_down_when_every_ticket_is_expired</code> and <code>test_newsfeed.py::test_cli_include_estimated_opt_in_adds_rows</code>. They are open, they are mine, and "1,513 of 1,515" is the honest way to write a number that a rounder would have called comprehensive coverage.</span>
+        </li>
+        <li>
+          <span class="tag">One source</span>
+          <span class="txt"><b>All three disciplines are evidenced from one project.</b> That is the thesis, not a disguise: the point is that the same person carried a system from engine to positioning to pixel. If you need range across many clients, this record does not show it.</span>
+        </li>
+        <li>
+          <span class="tag">Checkable</span>
+          <span class="txt"><b>Every figure above cites a file and a line.</b> Ask for the repository and verify any of them. A claim that cannot be checked was left off this page.</span>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="shell">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h3>What I'm looking for</h3>
+        <p>
+          Work where the hard part is judgment under uncertainty — systems that have to be
+          trusted by someone making a decision, and the positioning and design that make that
+          trust legible.
+        </p>
+      </div>
+      <div class="foot-col">
+        <h3>How to verify any of this</h3>
+        <p>
+          Ask for read access to the repository and run <code>b3rc smoke</code> and
+          <code>pytest -q</code> yourself. Every receipt on this page is a path and a line
+          number for exactly that reason.
+        </p>
+      </div>
+    </div>
+    <div class="foot-meta">
+      <span>KZSHXM · Work record</span>
+      <span>Compiled 2026-12-04</span>
+      <span>Figures measured, not estimated</span>
+      <span>Nothing here is investment advice or an offer to trade</span>
+    </div>
+  </div>
+</footer>
+
+</body></html>

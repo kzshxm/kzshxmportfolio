@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Shift Relay | Shift handoff</title>
+    <style>:root {
+  --pine: #103d34;
+  --deep: #102f29;
+  --ink: #182a26;
+  --muted: #50635c;
+  --paper: #f5f7f2;
+  --white: #fff;
+  --line: #ccd7ca;
+  --mint: #d8edca;
+  --red: #913e31;
+  --orange: #7c4e13;
+  --mono: "IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.48 Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+button,input,textarea,select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible {
+  outline: 3px solid #cf762e;
+  outline-offset: 3px;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: .64;
+}
+
+h1,h2,h3,p {
+  margin: 0;
+}
+
+header {
+  background: var(--deep);
+  color: white;
+}
+
+.wide {
+  width: min(1320px,100%);
+  margin: auto;
+  padding: 0 clamp(18px,4.4vw,68px);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 59px;
+  gap: 15px;
+}
+
+.signature {
+  font-size: 21px;
+  font-weight: 720;
+  letter-spacing: -1px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mark {
+  display: inline-flex;
+  gap: 3px;
+  transform: skew(-21deg);
+}
+
+.mark i {
+  display: block;
+  background: #c5ed9e;
+  width: 6px;
+  height: 18px;
+}
+
+.mark i+ i {
+  height: 13px;
+  align-self: end;
+}
+
+.nav small,.eyebrow,.stamp,.rowid,.tag,h3,.n,.caseid,.smallbtn {
+  font-family: var(--mono);
+}
+
+.nav small {
+  font-size: 11px;
+  color: #c6d5c9;
+  letter-spacing: .055em;
+}
+
+.hero {
+  padding: 34px 0 23px;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: end;
+}
+
+.eyebrow,h3,.caseid {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+h1 {
+  font-size: clamp(38px,4.9vw,65px);
+  line-height: 1.04;
+  letter-spacing: -.065em;
+  font-weight: 690;
+}
+
+.stamp {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+.btn {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 9px 13px;
+  background: white;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 630;
+  white-space: nowrap;
+}
+
+.btn.primary {
+  background: var(--pine);
+  color: white;
+  border-color: var(--pine);
+}
+
+.btn.primary:hover,.btn.primary:focus-visible {
+  background: #1b5547;
+}
+
+.top-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  background: #e7eee2;
+  border-top: 1px solid #bdccb8;
+  border-bottom: 1px solid #bdccb8;
+  margin: 0 0 26px;
+}
+
+.stat {
+  padding: 13px clamp(10px,2vw,30px);
+  display: flex;
+  align-items: baseline;
+  gap: 13px;
+}
+
+.stat+.stat {
+  border-left: 1px solid #bdccb8;
+}
+
+.n {
+  font-size: clamp(27px,2.6vw,35px);
+  font-weight: 610;
+  line-height: 1.2;
+  letter-spacing: -.09em;
+}
+
+.stat span:last-child {
+  font-size: 14px;
+  font-weight: 540;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: minmax(0,1.67fr) minmax(305px,1fr);
+  align-items: start;
+  gap: 23px;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  overflow: hidden;
+}
+
+.panelhead {
+  padding: 18px 20px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+h2 {
+  font-size: 21px;
+  letter-spacing: -.05em;
+  line-height: 1.2;
+}
+
+.filter {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 5px 7px;
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.row {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: white;
+  color: var(--ink);
+  padding: 15px 18px;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 96px 58px;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid #e3e8e1;
+}
+
+.row:hover {
+  background: #f0f5ec;
+}
+
+.row[aria-pressed="true"] {
+  background: #eaf3e5;
+  box-shadow: inset 4px 0 0 #43784e;
+}
+
+.row-title {
+  display: block;
+  font-size: 15px;
+  line-height: 1.27;
+  font-weight: 650;
+  letter-spacing: -.023em;
+}
+
+.rowid {
+  display: block;
+  font-size: 10px;
+  color: #50625a;
+  margin-top: 4px;
+}
+
+.tag {
+  font-size: 10px;
+  font-weight: 680;
+  text-align: center;
+  line-height: 1.4;
+  display: inline-block;
+  padding: 3px 6px;
+  border-radius: 3px;
+  justify-self: start;
+  white-space: nowrap;
+  background: #e7eee7;
+  color: var(--pine);
+}
+
+.tag.late {
+  color: var(--red);
+  background: #ffe4dc;
+}
+
+.tag.soon {
+  color: var(--orange);
+  background: #faedd2;
+}
+
+.tag.missing {
+  color: #4e436f;
+  background: #ede8f4;
+}
+
+.due {
+  text-align: right;
+  font: 12px var(--mono);
+  color: #34473f;
+}
+
+.count {
+  padding: 11px 19px;
+  border-top: 1px solid var(--line);
+  font: 11px var(--mono);
+  color: var(--muted);
+}
+
+.detail {
+  padding: 19px 20px 17px;
+}
+
+.detail h2 {
+  margin: 4px 0 5px;
+}
+
+.caseid {
+  color: #456c4d;
+}
+
+.context {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 15px;
+}
+
+.field {
+  display: block;
+  margin: 9px 0 12px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.field input,.field textarea {
+  display: block;
+  width: 100%;
+  border: 1px solid #b9c8b9;
+  border-radius: 4px;
+  padding: 7px 9px;
+  font-size: 13px;
+  color: var(--ink);
+  background: white;
+  margin-top: 4px;
+  resize: vertical;
+  line-height: 1.4;
+}
+
+.detailActions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.closeControls {
+  margin-top: 11px;
+  padding-top: 5px;
+  border-top: 1px solid var(--line);
+}
+
+.hist {
+  margin-top: 17px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+
+h3 {
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.hist ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hist li {
+  font-size: 12px;
+  color: #3e5048;
+  margin: 5px 0 0;
+}
+
+.hist li b {
+  font: 10px var(--mono);
+  margin-right: 7px;
+  color: var(--pine);
+}
+
+.empty {
+  padding: 23px 20px;
+  color: var(--muted);
+}
+
+.notice:empty {
+  display: none;
+}
+
+.notice {
+  border-left: 3px solid #537c42;
+  padding: 7px 12px;
+  margin-top: 14px;
+  background: #e8eee3;
+  color: #263e31;
+  font-size: 12px;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 18px 0 36px;
+  gap: 16px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.smallbtn {
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 4px;
+}
+
+.sr {
+  position: absolute;
+  clip: rect(0,0,0,0);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.visually-hidden {
+  display: none;
+}
+
+@media(max-width:850px) {
+  .cols {
+    grid-template-columns: 1.35fr 1fr;
+    gap: 13px;
+  }
+  .wide {
+    padding: 0 18px;
+  }
+  .row {
+    grid-template-columns: minmax(0,1fr) 76px 43px;
+    padding: 12px;
+  }
+  .detail,.panelhead {
+    padding: 14px;
+  }
+  .nav {
+    min-height: 52px;
+  }
+}
+
+@media(max-width:690px) {
+  .hero {
+    padding: 24px 0 18px;
+    align-items: start;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .cols {
+    grid-template-columns: 1fr;
+  }
+  .stat {
+    padding: 10px 8px;
+    gap: 4px;
+    display: flex;
+    flex-direction: column;
+  }
+  .stat span:last-child {
+    font-size: 11px;
+  }
+  .stats {
+    margin-bottom: 16px;
+  }
+  .nav small {
+    font-size: 9px;
+  }
+  .foot {
+    align-items: start;
+  }
+  .row {
+    grid-template-columns: minmax(0,1fr) 84px 48px;
+  }
+  .detail {
+    scroll-margin-top: 8px;
+  }
+  .top-actions {
+    width: 100%;
+  }
+}
+
+@media print {
+  header,.top-actions,.filter,.detailActions,.foot button {
+    display: none;
+  }
+  .wide {
+    width: 100%;
+    padding: 0;
+  }
+  .cols {
+    display: block;
+  }
+  .detail {
+    margin-top: 12px;
+  }
+  .row {
+    break-inside: avoid;
+  }
+}
+
+</style>
+  </head>
+  <body>
+    <a href="../index.html#work" class="kz-back" style="position:fixed;left:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(14,13,11,.86);color:#efe9df;font:600 14px/1 Inter,system-ui,sans-serif;text-decoration:none;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 6px 20px rgba(0,0,0,.25)"><span aria-hidden="true">&larr;</span> KZSHXM portfolio</a><script>if(/embed/.test(location.hash)){var kb=document.querySelector(".kz-back");if(kb)kb.remove()}</script>
+    <header>
+      <div class="wide nav">
+        <div class="signature">
+          <span class="mark" aria-hidden="true">
+            <i></i>
+            <i></i>
+            <i></i>
+          </span>Shift Relay</div>
+        <small>KZSHXM / PORTFOLIO DEMO</small>
+      </div>
+    </header>
+    <main class="wide">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Operations desk</p>
+          <h1>Shift handoff</h1>
+          <p class="stamp" id="clock"></p>
+        </div>
+        <div class="top-actions">
+          <button class="btn primary" id="export">Export handoff</button>
+        </div>
+      </div>
+      <section class="stats" aria-label="Case summary">
+        <div class="stat">
+          <span class="n" id="openCount"></span>
+          <span>Open cases</span>
+        </div>
+        <div class="stat">
+          <span class="n" id="lateCount"></span>
+          <span>Overdue</span>
+        </div>
+        <div class="stat">
+          <span class="n" id="unassignedCount"></span>
+          <span>Without an owner</span>
+        </div>
+      </section>
+      <div class="cols">
+        <section class="panel" aria-labelledby="queue-heading">
+          <div class="panelhead">
+            <h2 id="queue-heading">Case queue</h2>
+            <label>
+              <span class="sr">Filter cases</span>
+              <select class="filter" id="filter">
+                <option value="open">Open only</option>
+                <option value="unassigned">Unassigned</option>
+                <option value="resolved">Resolved</option>
+                <option value="all">All cases</option>
+              </select>
+            </label>
+          </div>
+          <div id="rows"></div>
+          <p class="count" id="count"></p>
+        </section>
+        <section class="panel detail" id="detail" aria-label="Selected case" tabindex="-1"></section>
+      </div>
+      <p class="notice" id="notice" role="status" aria-live="polite"></p>
+      <div class="foot">
+        <span>Fixed scenario clock · Changes apply in this browser. Export a handoff to keep a copy.</span>
+        <button class="smallbtn" id="reset">Reset board</button>
+      </div>
+      <noscript>
+        <p>Enable JavaScript to use the case queue and export a handoff.</p>
+      </noscript>
+    </main>
+    <script type="application/json" id="snapshot">{"asOf": "2026-12-01T06:00:00-05:00", "cases": [{"area": "Dispatch", "case_id": "R-101", "due_at": "2026-12-01T05:30:00-05:00", "history": [{"at": "2026-12-01T04:50:00-05:00", "kind": "source", "note": "Requested a revised pickup slot."}, {"at": "2026-12-01T05:28:00-05:00", "kind": "source", "note": "Dispatch confirmed the replacement slot."}], "next_action": "Archive the confirmation with the shift record.", "note": "Dispatch confirmed the replacement slot.", "owner": "Reed", "status": "resolved", "title": "Pickup slot confirmed", "updated_at": "2026-12-01T05:28:00-05:00"}, {"area": "Sort B", "case_id": "R-104", "due_at": "2026-12-01T05:50:00-05:00", "history": [{"at": "2026-12-01T05:10:00-05:00", "kind": "source", "note": "Discrepancy opened during the floor count."}, {"at": "2026-12-01T05:41:00-05:00", "kind": "source", "note": "Both totes are at Sort B for the incoming lead."}], "next_action": "Recount the two totes against the transfer sheet.", "note": "Both totes are at Sort B for the incoming lead.", "owner": "", "status": "open", "title": "Two totes await recount", "updated_at": "2026-12-01T05:41:00-05:00"}, {"area": "Bay 2", "case_id": "R-109", "due_at": "2026-12-01T06:15:00-05:00", "history": [{"at": "2026-12-01T05:20:00-05:00", "kind": "source", "note": "Driver arrival logged without a pickup window."}, {"at": "2026-12-01T05:56:00-05:00", "kind": "source", "note": "Dispatch requested a callback at shift change."}], "next_action": "Call dispatch for the revised pickup window.", "note": "Dispatch requested a callback at shift change.", "owner": "Ellis", "status": "open", "title": "Pickup window missing", "updated_at": "2026-12-01T05:56:00-05:00"}, {"area": "Receiving", "case_id": "R-112", "due_at": "2026-12-01T06:55:00-05:00", "history": [{"at": "2026-12-01T05:35:00-05:00", "kind": "source", "note": "Backup printer moved to the receiving desk."}], "next_action": "Test the replacement printer at receiving.", "note": "Backup printer moved to the receiving desk.", "owner": "Reed", "status": "open", "title": "Dock printer offline", "updated_at": "2026-12-01T05:35:00-05:00"}, {"area": "Dock C", "case_id": "R-117", "due_at": "2026-12-01T06:40:00-05:00", "history": [{"at": "2026-12-01T05:38:00-05:00", "kind": "source", "note": "Photo requested from the receiving lead."}], "next_action": "Attach the missing seal photo to the record.", "note": "Photo requested from the receiving lead.", "owner": "Lee", "status": "open", "title": "Seal photo pending", "updated_at": "2026-12-01T05:38:00-05:00"}, {"area": "Sort A", "case_id": "R-119", "due_at": "2026-12-01T06:25:00-05:00", "history": [{"at": "2026-12-01T05:54:00-05:00", "kind": "source", "note": "Cart staged at Sort A with the label missing."}], "next_action": "Assign the cart to its outbound lane.", "note": "Cart staged at Sort A with the label missing.", "owner": "", "status": "open", "title": "Overflow cart needs a label", "updated_at": "2026-12-01T05:54:00-05:00"}], "sourceCount": 9}</script>
+    <script>"use strict";
+
+const byId = (id) => document.getElementById(id);
+const snapshot = JSON.parse(byId("snapshot").textContent);
+const original = snapshot.cases;
+const storageKey = "shift-relay.v1.8b4ccb18b4171c42bff7d935";
+const fixedTime = Date.parse(snapshot.asOf);
+const zone = snapshot.asOf.endsWith("Z") ? "+00:00" : snapshot.asOf.slice(-6);
+const offsetMinutes = (zone[0] === "-" ? -1 : 1)
+  * (Number(zone.slice(1, 3)) * 60 + Number(zone.slice(4, 6)));
+
+let cases = clone(original);
+let selected = null;
+let storageWorks = true;
+
+function clone(value) {
+  return JSON.parse(JSON.stringify(value));
+}
+
+function snapshotDate(at) {
+  return new Date(Date.parse(at) + offsetMinutes * 60000).toISOString();
+}
+
+function clock(at) {
+  return snapshotDate(at).slice(11, 16);
+}
+
+function announce(message) {
+  byId("notice").textContent = message;
+}
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function validSavedChange(change, base) {
+  return change && change.case_id === base.case_id
+    && ["open", "resolved"].includes(change.status)
+    && typeof change.owner === "string"
+    && typeof change.next_action === "string" && change.next_action.trim()
+    && Array.isArray(change.edits)
+    && change.edits.every((edit) => edit && typeof edit.note === "string" && edit.kind === "edit");
+}
+
+function restore() {
+  try {
+    const raw = localStorage.getItem(storageKey);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    if (!Array.isArray(saved) || saved.length !== original.length) {
+      throw Error("Invalid saved snapshot");
+    }
+    cases = original.map((base, index) => {
+      const change = saved[index];
+      if (!validSavedChange(change, base)) throw Error("Invalid saved edit");
+      return {
+        ...base,
+        owner: change.owner,
+        status: change.status,
+        next_action: change.next_action,
+        history: [...base.history, ...change.edits]
+      };
+    });
+  } catch (error) {
+    if (error.name === "SecurityError") {
+      storageWorks = false;
+      announce("Session-only mode. Download the handoff before closing this file.");
+    } else {
+      cases = clone(original);
+      announce("The saved edits could not be loaded. The source snapshot is open.");
+    }
+  }
+}
+
+function persist() {
+  try {
+    const changes = cases.map((item) => ({
+      case_id: item.case_id,
+      owner: item.owner,
+      status: item.status,
+      next_action: item.next_action,
+      edits: item.history.filter((event) => event.kind === "edit")
+    }));
+    localStorage.setItem(storageKey, JSON.stringify(changes));
+    storageWorks = true;
+    return " Saved in this browser.";
+  } catch {
+    storageWorks = false;
+    return " Session-only change. Download the handoff before closing.";
+  }
+}
+
+function statusTag(item) {
+  if (item.status === "resolved") return ["Resolved", ""];
+  const timeRemaining = Date.parse(item.due_at) - fixedTime;
+  if (timeRemaining < 0) return ["Overdue", "late"];
+  if (!item.owner) return ["No owner", "missing"];
+  if (timeRemaining <= 30 * 60000) return ["Due soon", "soon"];
+  return ["On track", ""];
+}
+
+function sorted(items) {
+  return [...items].sort((a, b) =>
+    Number(a.status === "resolved") - Number(b.status === "resolved")
+    || Date.parse(a.due_at) - Date.parse(b.due_at)
+    || a.case_id.localeCompare(b.case_id)
+  );
+}
+
+function visibleCases() {
+  const filter = byId("filter").value;
+  if (filter === "all") return sorted(cases);
+  if (filter === "unassigned") {
+    return sorted(cases.filter((item) => item.status === "open" && !item.owner));
+  }
+  return sorted(cases.filter((item) => item.status === filter));
+}
+
+function buildRow(item) {
+  const row = element("button", undefined, "row");
+  row.type = "button";
+  row.setAttribute("aria-pressed", String(item.case_id === selected));
+  row.dataset.id = item.case_id;
+  const names = element("span");
+  names.append(
+    element("span", item.title, "row-title"),
+    element("span", [item.case_id, item.area, item.owner || "Unassigned"].join(" · "), "rowid")
+  );
+  const [label, style] = statusTag(item);
+  row.append(names, element("span", label, "tag " + style), element("span", clock(item.due_at), "due"));
+  row.onclick = () => {
+    selected = item.case_id;
+    render();
+    if (innerWidth <= 690) byId("detail").scrollIntoView({ block: "start" });
+    byId("detail").focus({ preventScroll: true });
+  };
+  return row;
+}
+
+function field(label, tag, id, value, maxLength) {
+  const wrapper = element("label", label, "field");
+  const input = element(tag);
+  input.id = id;
+  input.value = value;
+  input.maxLength = maxLength;
+  if (tag === "textarea") input.rows = 2;
+  wrapper.append(input);
+  return wrapper;
+}
+
+function historyPanel(item) {
+  const section = element("section", undefined, "hist");
+  const list = element("ol");
+  let editNumber = 0;
+  for (const event of item.history) {
+    const label = event.kind === "edit" ? "Edit " + (++editNumber) : clock(event.at);
+    const entry = element("li");
+    entry.append(element("b", label), document.createTextNode(event.note));
+    list.prepend(entry);
+  }
+  section.append(element("h3", "Activity"), list);
+  return section;
+}
+
+function saveCase(item, resolve) {
+  const owner = byId("owner").value.trim();
+  const action = byId("action").value.trim();
+  const resolution = resolve ? byId("closure").value.trim() : "";
+  if (!action) {
+    announce("Add a next action first.");
+    byId("action").focus();
+    return;
+  }
+  if (resolve && !resolution) {
+    announce("Add a resolution note before closing this case.");
+    byId("closure").focus();
+    return;
+  }
+
+  const notes = [];
+  if (item.owner !== owner) {
+    notes.push(owner ? "Owner assigned to " + owner + "." : "Owner removed.");
+    item.owner = owner;
+  }
+  if (item.next_action !== action) {
+    notes.push("Next action: " + action);
+    item.next_action = action;
+  }
+  if (resolve) {
+    item.status = "resolved";
+    notes.push("Resolved: " + resolution);
+  }
+  if (!notes.length) {
+    announce("No changes to save.");
+    return;
+  }
+  item.history.push({ kind: "edit", note: notes.join(" ") });
+  announce(item.case_id + (resolve ? " resolved." : " updated.") + persist());
+  render();
+}
+
+function editForm(item) {
+  const form = element("form");
+  const ownerField = field("Owner", "input", "owner", item.owner, 80);
+  ownerField.children[0].placeholder = "Assign an owner";
+  const actionField = field("Next action", "textarea", "action", item.next_action, 300);
+  actionField.children[0].required = true;
+
+  const controls = element("div", undefined, "detailActions");
+  const save = element("button", "Save update", "btn primary");
+  save.type = "submit";
+  const resolve = element("button", "Resolve case", "btn");
+  resolve.type = "button";
+  resolve.setAttribute("aria-expanded", "false");
+  controls.append(save, resolve);
+
+  const closing = element("div", undefined, "closeControls");
+  closing.hidden = true;
+  const confirm = element("button", "Confirm resolution", "btn");
+  confirm.type = "button";
+  closing.append(field("Resolution note", "textarea", "closure", "", 300), confirm);
+  resolve.onclick = () => {
+    closing.hidden = !closing.hidden;
+    resolve.setAttribute("aria-expanded", String(!closing.hidden));
+    if (!closing.hidden) byId("closure").focus();
+  };
+  form.onsubmit = (event) => {
+    event.preventDefault();
+    saveCase(item, false);
+  };
+  confirm.onclick = () => saveCase(item, true);
+  form.append(ownerField, actionField, controls, closing);
+  return form;
+}
+
+function renderDetail(item) {
+  const panel = byId("detail");
+  panel.replaceChildren();
+  if (!item) {
+    panel.append(element("p", "Choose another filter to view a case.", "empty"));
+    return;
+  }
+  const context = [statusTag(item)[0], "Due " + clock(item.due_at), item.owner || "Unassigned"];
+  panel.append(
+    element("p", item.case_id + " / " + item.area, "caseid"),
+    element("h2", item.title),
+    element("p", context.join(" · "), "context")
+  );
+  if (item.status === "resolved") {
+    panel.append(element("h3", "Next action"), element("p", item.next_action));
+  } else {
+    panel.append(editForm(item));
+  }
+  panel.append(historyPanel(item));
+}
+
+function render() {
+  const open = cases.filter((item) => item.status === "open");
+  byId("openCount").textContent = open.length;
+  byId("lateCount").textContent = open.filter((item) => Date.parse(item.due_at) < fixedTime).length;
+  byId("unassignedCount").textContent = open.filter((item) => !item.owner).length;
+
+  const visible = visibleCases();
+  if (!visible.some((item) => item.case_id === selected)) {
+    selected = visible.length ? visible[0].case_id : null;
+  }
+  const rows = byId("rows");
+  rows.replaceChildren(...visible.map(buildRow));
+  if (!visible.length) rows.append(element("p", "No cases match this filter.", "empty"));
+  byId("count").textContent = visible.length + " shown / " + cases.length
+    + " total · " + snapshot.sourceCount + " source updates";
+  renderDetail(cases.find((item) => item.case_id === selected));
+}
+
+function exportText() {
+  const output = ["SHIFT RELAY / HANDOFF", "Snapshot: " + snapshot.asOf, ""];
+  for (const status of ["open", "resolved"]) {
+    const group = sorted(cases.filter((item) => item.status === status));
+    output.push(status.toUpperCase() + " (" + group.length + ")");
+    for (const item of group) {
+      const latest = item.history[item.history.length - 1];
+      output.push(
+        [item.case_id, item.title, statusTag(item)[0]].join(" | "),
+        "  Area: " + item.area + " | Owner: " + (item.owner || "Unassigned") + " | Due: " + item.due_at,
+        "  Next: " + item.next_action,
+        "  Latest: " + latest.note,
+        ""
+      );
+    }
+    if (!group.length) output.push("  None", "");
+  }
+  const text = output.join("\n");
+  let dialog = byId("handoffDialog");
+  if (!dialog) {
+    dialog = element("dialog");
+    dialog.id = "handoffDialog";
+    dialog.style.cssText = "max-width:min(720px,92vw);width:100%;border:1px solid #ccd7ca;border-radius:8px;padding:18px;color:#182a26";
+    const bar = element("div");
+    bar.style.cssText = "display:flex;gap:8px;justify-content:space-between;align-items:center;margin-bottom:10px";
+    const title = element("h2", "Handoff export");
+    const actions = element("div", undefined, "detailActions");
+    const copy = element("button", "Copy text", "btn primary");
+    copy.type = "button";
+    copy.onclick = async () => {
+      try { await navigator.clipboard.writeText(byId("handoffText").textContent); copy.textContent = "Copied"; }
+      catch { copy.textContent = "Select the text to copy"; }
+      setTimeout(() => { copy.textContent = "Copy text"; }, 1600);
+    };
+    const close = element("button", "Close", "btn");
+    close.type = "button";
+    close.onclick = () => dialog.close();
+    actions.append(copy, close);
+    bar.append(title, actions);
+    const pre = element("pre");
+    pre.id = "handoffText";
+    pre.style.cssText = "max-height:60vh;overflow:auto;background:#f5f7f2;border:1px solid #ccd7ca;border-radius:4px;padding:12px;font:12px/1.5 var(--mono);white-space:pre-wrap";
+    dialog.append(bar, pre);
+    document.body.append(dialog);
+  }
+  byId("handoffText").textContent = text;
+  dialog.showModal();
+  announce("Handoff ready with the current open and resolved cases.");
+}
+
+function resetBoard() {
+  const resetButton = byId("reset");
+  if (resetButton.dataset.armed !== "1") {
+    resetButton.dataset.armed = "1";
+    resetButton.textContent = "Click again to clear practice edits";
+    setTimeout(() => { resetButton.dataset.armed = ""; resetButton.textContent = "Reset board"; }, 4000);
+    return;
+  }
+  resetButton.dataset.armed = "";
+  resetButton.textContent = "Reset board";
+  try {
+    localStorage.removeItem(storageKey);
+  } catch {
+    storageWorks = false;
+  }
+  cases = clone(original);
+  selected = null;
+  byId("filter").value = "open";
+  announce(storageWorks ? "Source snapshot restored." : "Source snapshot restored for this session.");
+  render();
+}
+
+restore();
+byId("clock").textContent = snapshotDate(snapshot.asOf).slice(0, 10) + " / "
+  + clock(snapshot.asOf) + " snapshot / UTC" + zone;
+byId("filter").onchange = render;
+byId("export").onclick = exportText;
+byId("reset").onclick = resetBoard;
+render();
+</script>
+  </body>
+</html>

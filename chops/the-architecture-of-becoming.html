@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHOPS Vol. 001 · The Architecture of Becoming · Kushim Sun Rey and HD</title>
+<meta name="description" content="CHOPS, a KZSHXM conversation archive. Vol. 001: Kushim Sun Rey and HD on gifted classrooms, Black identity, creative ambition and the transition generation.">
+<link rel="canonical" href="https://kzshxm.vercel.app/chops/the-architecture-of-becoming">
+<meta property="og:title" content="CHOPS Vol. 001 · The Architecture of Becoming">
+<meta property="og:description" content="“They just did anything to let our minds explode.” Two peers on the environments that shape who we become.">
+<meta name="theme-color" content="#0c0b0a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script defer src="/_vercel/insights/script.js"></script>
+<style>
+/* VOICE: a cultural journal crossed with a documentary archive
+   IDEA: one conversation as a constellation of ideas; pick a star and the whole page re-tunes to it
+   COLOUR: night, bone; one accent per theme; sun for the series mark
+   TYPE: Inter Tight display, Inter text, JetBrains Mono for archive labels */
+:root{color-scheme:dark;--night:#0c0b0a;--night2:#161412;--night3:#1e1b18;--bone:#efe9df;--dim:#a39c91;--sun:#e98a3a;--line:rgba(239,233,223,.12);
+ --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--disp:"Inter Tight",Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--acc:var(--sun)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--bone);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:var(--disp);letter-spacing:-.035em;line-height:1.02;margin:0;font-weight:700}
+h2{font-size:clamp(30px,4vw,52px)}
+p{margin:0 0 16px}
+.wrap{width:min(1200px,100% - 40px);margin:0 auto}
+.narrow{width:min(720px,100% - 40px);margin:0 auto}
+.code{font:500 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--sun);margin:0 0 14px}
+.mute{color:var(--dim)}
+.band{padding:clamp(64px,8vw,112px) 0;border-top:1px solid var(--line);scroll-margin-top:60px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--bone);color:var(--bone);background:transparent;font:600 15px var(--sans);text-decoration:none;cursor:pointer}
+.btn:hover,.btn:focus-visible{background:var(--bone);color:var(--night)}
+.btn.solid{background:var(--bone);color:var(--night)}
+.btn.cu{background:#a9441d;border-color:#a9441d;color:#fff}
+:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+.bar{position:sticky;top:0;z-index:20;background:rgba(12,11,10,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.bar a.home{font:600 14px var(--disp);letter-spacing:.2em;text-decoration:none}
+.bar nav{display:flex;gap:4px}.bar nav a{font-size:14px;text-decoration:none;color:var(--dim);padding:8px 10px;border-radius:999px}.bar nav a:hover{color:var(--bone)}
+@media(max-width:700px){.bar nav a:not(.keep){display:none}}
+/* hero */
+.hero{padding:clamp(64px,9vw,128px) 0 clamp(40px,5vw,72px)}
+.hero .mast{display:flex;flex-wrap:wrap;gap:8px 24px;font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.hero .mast b{color:var(--sun);font-weight:500}
+.hero h1{font-size:clamp(84px,17vw,240px);letter-spacing:-.07em;line-height:.85;margin:18px 0 0}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.hero .sub{font:600 clamp(26px,3.4vw,46px)/1.05 var(--disp);letter-spacing:-.035em;margin:14px 0 0}
+.hero .lede{font-size:clamp(18px,1.7vw,21px);color:#d7d0c4;max-width:40em;margin-top:22px}
+.who{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:28px}
+.who div{display:flex;align-items:center;gap:12px}
+.who i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 14px var(--disp);font-style:normal;color:var(--night)}
+.who b{display:block;font-weight:600}.who span{font-size:14px;color:var(--dim)}
+.hero .meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:28px;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:14px 0;font:600 clamp(18px,2vw,26px) var(--disp);letter-spacing:-.02em;color:var(--dim)}
+.ticker div{display:inline-block;animation:tick 70s linear infinite}
+.ticker span{margin-right:48px}.ticker span b{color:var(--sun);font-weight:600}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* constellation */
+.cons{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:center;margin-top:28px}
+@media(max-width:940px){.cons{grid-template-columns:minmax(0,1fr)}}
+.sky{position:relative;aspect-ratio:1;max-width:620px;width:100%;margin:0 auto}
+.sky svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sky .node{position:absolute;transform:translate(-50%,-50%);border:1.5px solid var(--c);background:var(--night);color:var(--bone);border-radius:999px;padding:9px 16px;font:600 14.5px var(--disp);cursor:pointer;white-space:nowrap;transition:background .25s,color .25s,box-shadow .25s}
+.sky .node:hover,.sky .node:focus-visible{box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 22%,transparent)}
+.sky .node[aria-pressed="true"]{background:var(--c);color:var(--night)}
+.sky .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:112px;height:112px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;text-align:center;font:700 22px/1 var(--disp);letter-spacing:-.04em;background:radial-gradient(circle,#201a15,#0c0b0a 70%);cursor:pointer;color:var(--bone)}
+.sky .core small{display:block;font:500 10px var(--mono);letter-spacing:.12em;color:var(--dim);margin-top:4px}
+@media(max-width:520px){.sky .core{width:78px;height:78px;font-size:16px}.sky .core small{font-size:8.5px}.sky .node{padding:6px 11px;font-size:12.5px}}
+.panel{background:var(--night2);border:1px solid var(--line);border-radius:24px;padding:24px;border-top:3px solid var(--acc)}
+.panel h3{font-size:30px;margin:4px 0 10px}
+.panel p{color:#d7d0c4;font-size:16px}
+.panel ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.panel li{font-size:14.5px;padding:8px 12px;border-radius:10px;background:var(--night3);display:flex;justify-content:space-between;gap:10px}
+.panel li span{color:var(--dim);font:500 11px var(--mono);white-space:nowrap;align-self:center}
+.panel .counts{display:flex;gap:18px;margin:14px 0 4px;font:500 12px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.panel .counts b{display:block;font:600 26px var(--disp);color:var(--bone);letter-spacing:-.02em}
+/* article */
+.art h2{margin-bottom:12px}
+.art .dek{font:500 clamp(18px,1.8vw,22px)/1.4 var(--sans);color:var(--dim);margin-bottom:28px}
+.art p{color:#d7d0c4;font-size:18px}
+.art .pull{font:600 clamp(26px,3vw,38px)/1.15 var(--disp);letter-spacing:-.03em;color:var(--bone);border-left:3px solid var(--sun);padding:4px 0 4px 22px;margin:34px 0}
+.art .pull small{display:block;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:12px}
+.art h3{font-size:26px;margin:44px 0 12px;letter-spacing:-.025em}
+.art .open{font:600 clamp(22px,2.4vw,30px)/1.25 var(--disp);letter-spacing:-.02em;color:var(--bone)}
+/* quotes */
+.ghead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 26px}
+.chips button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--dim);font:600 14px var(--sans);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--bone);color:var(--night);border-color:var(--bone)}
+.chips button i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.wall{columns:3 320px;column-gap:16px}
+.card{break-inside:avoid;margin:0 0 16px;perspective:1400px}
+.card .in{position:relative;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;display:grid}
+.card.flip .in{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:22px 22px 18px;border:1px solid var(--line);background:var(--night2);display:flex;flex-direction:column;gap:14px}
+.face.back{transform:rotateY(180deg);background:var(--night3)}
+.card.feat .front{background:linear-gradient(160deg,#241811,#161412 70%);border-color:rgba(233,138,58,.32)}
+.tag{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.q{font:600 clamp(20px,1.7vw,25px)/1.22 var(--disp);letter-spacing:-.02em;margin:0}
+.q.l{font-size:clamp(24px,2.3vw,34px)}
+.by{font-size:13.5px;color:var(--dim)}
+.acts{display:flex;gap:8px;margin-top:auto}
+.acts button{min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--bone);font:500 13px var(--sans);cursor:pointer}
+.acts button:hover{border-color:var(--sun)}
+.back p{font-size:15px;color:#d7d0c4;margin:0}
+.back .clip{font:500 12px/1.5 var(--mono);color:var(--dim)}
+.card.lit .face{box-shadow:0 0 0 2px var(--sun)}
+/* propositions */
+.props{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+@media(max-width:800px){.props{grid-template-columns:minmax(0,1fr)}}
+.prop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;padding:20px 22px;border-radius:20px;border:1px solid var(--line);background:var(--night2);transition:opacity .3s}
+.prop .n{grid-row:1/4;font:600 34px/1 var(--disp);color:var(--c);letter-spacing:-.04em}
+.prop h3{font-size:21px;letter-spacing:-.02em;line-height:1.2}
+.prop p{margin:6px 0 0;font-size:15px;color:#d7d0c4}
+.prop .t{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c);margin-top:8px}
+.dimmed{opacity:.28}
+.note{border:1px dashed var(--line);border-radius:16px;padding:12px 16px;font-size:14px;color:var(--dim);margin-top:18px}
+/* bridge */
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+@media(max-width:900px){.tri{grid-template-columns:minmax(0,1fr)}}
+.tri div{border-radius:20px;padding:22px;background:var(--night2);border:1px solid var(--line)}
+.tri .k{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.tri h3{font-size:22px;margin:8px 0 10px;letter-spacing:-.02em}
+.tri p{font-size:15px;color:#d7d0c4;margin:0}
+.tri small{display:block;font:500 12px/1.5 var(--mono);color:var(--dim);margin-top:12px}
+/* archive */
+.arch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+@media(max-width:900px){.arch{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.arch{grid-template-columns:minmax(0,1fr)}}
+.shelf{border-radius:20px;border:1px solid var(--line);padding:18px;background:var(--night2);border-top:3px solid var(--c);transition:opacity .3s}
+.shelf h3{font-size:19px;margin-bottom:10px;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:baseline}
+.shelf h3 span{font:500 11px var(--mono);color:var(--dim)}
+.shelf ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.shelf li{font-size:14.5px;line-height:1.35}
+.shelf li span{display:block;font:500 11px var(--mono);color:var(--dim);margin-top:2px}
+/* player */
+#player{width:min(1000px,96vw);max-height:94dvh;padding:0;border:1px solid var(--line);border-radius:22px;background:#0c0b0a;color:var(--bone);overflow:auto}
+#player::backdrop{background:rgba(6,5,5,.82);backdrop-filter:blur(6px)}
+.pl-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.pl-top b{font:600 18px var(--disp);letter-spacing:-.02em}
+.pl-top button{width:42px;height:42px;border-radius:50%;border:0;background:rgba(239,233,223,.1);color:var(--bone);font-size:16px;cursor:pointer}
+.pl-frame{position:relative;aspect-ratio:16/9;background:#000}
+.pl-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pl-body{padding:16px 18px 20px;display:grid;gap:10px}
+.pl-body .q{font-size:clamp(18px,1.8vw,24px)}
+.pl-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.pl-nav .btn{min-height:40px;font-size:14px;padding:0 16px}
+.pl-nav small{color:var(--dim);font-size:13px}
+.shelf li button{all:unset;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:start;width:100%;border-radius:10px;padding:6px 8px;margin:-6px -8px}
+.shelf li button:hover,.shelf li button:focus-visible{background:var(--night3)}
+.shelf li button i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--night);font-size:10px;margin-top:2px}
+.shelf li button span{grid-column:2}
+.panel li button{all:unset;cursor:pointer;flex:1}
+.panel li button:hover{color:var(--acc)}
+.acts .watch{border-color:rgba(233,138,58,.5);color:var(--sun)}
+footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--bone);color:var(--night);padding:10px 18px;border-radius:999px;font:600 14px var(--sans);transition:.25s;pointer-events:none;z-index:30}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media (prefers-reduced-motion:reduce){.ticker div{animation:none}.card .in{transition:none}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><a class="home" href="../index.html">KZSHXM</a>
+<nav aria-label="On this page"><a href="#constellation" class="keep">Constellation</a><a href="#feature">Feature</a><a href="#quotables" class="keep">Quotables</a><a href="#propositions">Hot takes</a><a href="#archive">Archive</a></nav></div></header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="mast"><span><b>KZSHXM</b> / Conversation archive</span><span>Vol. 001</span></div>
+    <h1 id="h1">CHOPS<em>.</em></h1>
+    <p class="sub">The Architecture of Becoming</p>
+    <p class="lede">Two peers. Shared histories. Different trajectories. A conversation about the classrooms, cultures and choices that shape who we become.</p>
+    <div class="who">
+      <div><i style="background:var(--sun)">K</i><div><b>Kushim Sun Rey</b><span>Troy Bacon · host</span></div></div>
+      <div><i style="background:#5fd4c4">HD</i><div><b>HD</b><span>Keon Kennedy · guest</span></div></div>
+    </div>
+    <div class="meta"><span>15 chapters · video</span><span>Education · Identity · Memory · Technology · Creativity · Adulthood</span><span>Jacksonville</span></div>
+  </div>
+</section>
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<section class="band" id="constellation" aria-labelledby="cT">
+  <div class="wrap">
+    <p class="code">Interactive · the thought constellation</p>
+    <h2 id="cT">Pick a star. The page re-tunes to it.</h2>
+    <p class="mute" style="max-width:44em;margin-top:14px">Every theme in the conversation is a node. Choose one and the quotables, the hot takes and the archive below all filter to it. Tap the centre to see everything again.</p>
+    <div class="cons">
+      <div class="sky" id="sky"><svg id="lines" viewBox="0 0 100 100" aria-hidden="true"></svg><button class="core" type="button" id="core" aria-label="Show every theme">CHOPS<small>VOL. 001</small></button></div>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<section class="band art" id="feature" aria-labelledby="fT">
+  <div class="narrow">
+    <p class="code">The feature</p>
+    <h2 id="fT">The Architecture of Becoming</h2>
+    <p class="dek">On gifted minds, Black identity, creative evolution and the environments that shape human potential.</p>
+    <p class="open">What becomes of the gifted child once the classroom disappears?</p>
+    <p>Kushim Sun Rey and HD came up through the same Jacksonville gifted classrooms. Grown now, they sat down with a camera and went back to the beginning: the rooms that let their minds run, the ones that taxed them, and what they built in between.</p>
+
+    <h3>The classroom as an incubator</h3>
+    <p>The elementary gifted pull-out drew two or three kids from each of ten or twelve schools into one room of about twenty-three. The teacher looked like Ms. Frizzle from <i>The Magic School Bus</i>. There were popsicle sticks, glue, every colour of construction paper, and, as far as either of them remembers, no real curriculum. They traded the World Book encyclopedias like playlists: pick your favourite thing, then learn everything about it.</p>
+    <p class="pull">“They just did anything to let our minds explode. Stimulate your mind, constructively.”<small>On the gifted pull-out class</small></p>
+    <p>By middle school the gifted track had grown from two or three kids to four homerooms of twenty-five, and from one or two classes to six or seven. One clip asks the question plainly: was it watered down? The conversation leaves it open. How much of a mind’s growth comes from what is taught, and how much from the room it is taught in?</p>
+
+    <h3>The social cost of intelligence</h3>
+    <p>“Knowledge is power” was the program’s slogan; it even had a song. Outside the program it read differently. Knowing something other people didn’t could cut, and people asked what you were doing there.</p>
+    <p class="pull">“Damn, I gotta dumb myself down to be accepted.”<small>On being the one who knows</small></p>
+    <p>The same instinct comes back later as strategy rather than wound: staying socially sensitive, smart without getting so far out of the way you can’t relate to folks. And in high school the critique sharpens. The curriculum was intense and gifted; the setup and the delivery were not. A three-hour lecture, then the test of your life, framed as practice for the real world. Some kids flourish there. Many won’t, whatever their IQ.</p>
+
+    <h3>The transition generation</h3>
+    <p>Kushim names it: born roughly between 1985 and 1994, latchkey kids who watched the eighties to learn how to move, and the last to start school without computers. Kindergarten had none; somebody’s mom still had a typewriter. By first or second grade there were two machines per classroom running Windows 95, and a computer lab arrived around fourth grade. They grew up on both sides of the switch.</p>
+    <p class="pull">“We are a transition generation. We are at the dawn of technology.”<small>Kushim Sun Rey</small></p>
+
+    <h3>From shared interests to creative enterprise</h3>
+    <p>In gifted elementary they started a record label, Soulja Inc., with a tank drawn as its logo and an invitation to be the first artist signed. Producing followed on Fruity Loops in a house down the street, figuring out how to save on the demo. Around them, the magnet school was its own education: every culture you could think of, a lot of military families, lumpia on the days people brought food from home, and only three Black kids in the class.</p>
+
+    <h3>Beyond the classroom</h3>
+    <p>Football and early college steadied high school: the neighbourhood team and the smart track at once, and a way to pay for college. Fatherhood opened eyes later; that story, they agree, is one for another sitting. Academic ability, it turns out, is one input among many: sport, responsibility, friendship and plain circumstance all take a turn.</p>
+
+    <h3>What we build next</h3>
+    <p>The conversation ends where it began, looking forward. “I just think about how much we could have did,” one of them says, “or still do.” The open question is the one CHOPS exists to ask: what environments would let the next generation’s minds explode, constructively?</p>
+  </div>
+</section>
+
+<section class="band" id="quotables" aria-labelledby="qT">
+  <div class="wrap">
+    <div class="ghead"><div><p class="code">Quotables · verbatim</p><h2 id="qT">Pull a card. Flip it for the context.</h2></div><p class="mute" style="margin:0;max-width:27em">Taken from the clip transcripts, lightly cleaned for reading. Send any single card with its own link.</p></div>
+    <div class="chips" id="chips" role="group" aria-label="Filter quotables by theme"></div>
+    <div class="wall" id="wall"></div>
+  </div>
+</section>
+
+<section class="band" id="propositions" aria-labelledby="pT">
+  <div class="wrap">
+    <p class="code">Hot takes · editorial propositions</p>
+    <h2 id="pT">Ten arguments the conversation starts.</h2>
+    <p class="note">These are KZSHXM’s editorial readings of the conversation, written as discussion starters. They are not quotes from either speaker.</p>
+    <div class="props" id="props"></div>
+  </div>
+</section>
+
+<section class="band" id="bridge" aria-labelledby="bT">
+  <div class="wrap">
+    <p class="code">The research bridge</p>
+    <h2 id="bT">Testimony, hypothesis, evidence. Kept apart on purpose.</h2>
+    <div class="tri">
+      <div><span class="k" style="color:#5fd4c4">Personal testimony</span><h3>What was said</h3><p>Two people describe a classroom that fed them, an advanced track that felt thinner, a delivery that tested more than it taught, and learning to hide what they knew to fit in.</p><small>Source: this conversation. Two voices; not a sample.</small></div>
+      <div><span class="k" style="color:var(--sun)">Research hypothesis</span><h3>How it might fit</h3><p>Hypercoded Evolutionary Advantage proposes that high-responsivity minds do better or worse depending on the environment’s fit and support. These stories are consistent with that idea; they do not test it.</p><small>Source: Kushim’s independent research, not peer reviewed.</small></div>
+      <div><span class="k" style="color:#9aa7ff">Established evidence</span><h3>What studies show</h3><p>Differential susceptibility research finds that more environmentally sensitive people are affected more by both negative and supportive settings.</p><small>Source: e.g. Boyce &amp; Ellis, 2005; Aron, Aron &amp; Jagiellowicz, 2012.</small></div>
+    </div>
+    <p style="margin-top:22px"><a class="btn solid" href="../research/hypercoded.html">Open the research and tune the radar ›</a></p>
+  </div>
+</section>
+
+<section class="band" id="archive" aria-labelledby="aT">
+  <div class="wrap">
+    <div class="ghead"><div><p class="code">CHOPS / Archive 001</p><h2 id="aT">Fifteen chapters in six themes.</h2></div><p class="mute" style="margin:0;max-width:27em">Every chapter plays here, released with both speakers’ consent. Tap a title to watch.</p></div>
+    <div class="arch" id="arch"></div>
+    <div style="text-align:center;margin-top:72px"><p class="code">CHOPS is a series</p><h2 style="max-width:18ch;margin:0 auto">Have a story worth sitting down for?</h2>
+      <p class="mute" style="max-width:34em;margin:16px auto 24px">Conversation series, documentary shorts and editorial packages for creatives, thinkers, athletes, educators and founders.</p>
+      <a class="btn cu" href="../index.html#inquire-chops">Commission a conversation ›</a></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 KZSHXM · CHOPS Vol. 001 with Keon “HD” Kennedy</span><a href="../index.html">← Portfolio</a></div></footer>
+<dialog id="player" aria-labelledby="plT">
+  <div class="pl-top"><b id="plT"></b><button type="button" id="plX" aria-label="Close the player">✕</button></div>
+  <div class="pl-frame" id="plF"></div>
+  <div class="pl-body"><p class="q" id="plQ" style="margin:0"></p>
+    <div class="pl-nav"><button class="btn" type="button" id="plPrev">‹ Previous chapter</button><small id="plN"></small><button class="btn" type="button" id="plNext">Next chapter ›</button></div>
+    <small class="mute" style="font-size:12.5px">Playing from Google Drive. <a id="plOpen" target="_blank" rel="noopener">Open in Drive ↗</a></small></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TH={
+ education:{n:'Education',c:'#e98a3a',d:'Gifted programs, intellectual stimulation and institutional design: the classroom that fed them, and the tracks that thinned out.'},
+ identity:{n:'Identity',c:'#ff8a80',d:'Names for every era, being left-handed in a right-handed room, and the cost of being the one who knows.'},
+ memory:{n:'Memory',c:'#5fd4c4',d:'Blacktops, bleachers, lumpia on food day, and three Black kids in a class.'},
+ technology:{n:'Technology',c:'#9aa7ff',d:'Kindergarten without computers, Windows 95 by second grade: a generation raised on both sides of the switch.'},
+ creativity:{n:'Creativity',c:'#f2c14e',d:'Encyclopedias traded like playlists, Fruity Loops in a friend’s house, and a label with a tank for a logo.'},
+ adulthood:{n:'Adulthood',c:'#c79bff',d:'Football and early college, fatherhood, and the question of what is still possible.'}};
+const WHO={K:'Kushim Sun Rey',HD:'HD (Keon Kennedy)',B:'Kushim Sun Rey × HD'};
+/* who: K or HD where the transcript makes the speaker clear; B where it does not */
+const Q=[
+ {id:'explode',t:'education',f:1,big:1,who:'B',q:'They just did anything to let our minds explode. Stimulate your mind, constructively.',ctx:'Ten or twelve schools sent two or three kids each to one room. Art supplies everywhere, and no curriculum anyone remembers.',clip:'Magical Classroom'},
+ {id:'delivery',t:'education',f:1,big:1,who:'B',q:'The curriculum was intense and gifted. But the social structure, the setup, the delivery? Nothing gifted about it.',ctx:'On high school framed as practice for “the real world”: a three-hour lecture and the test of your life.',clip:'College Stress: Is the System Broken?'},
+ {id:'iq',t:'education',who:'B',q:'A lot of kids ain’t gonna flourish in that. It don’t matter what their IQ is.',ctx:'On sink-or-swim delivery in advanced tracks.',clip:'College Stress: Is the System Broken?'},
+ {id:'watered',t:'education',who:'B',q:'Two or three kids in gifted, to four homerooms of twenty-five. Is this watered down?',ctx:'From the elementary pull-out to a middle-school gifted team, and from one or two classes to six or seven.',clip:'Gifted Programs: More Students, Less Impact?'},
+ {id:'frizzle',t:'education',who:'B',q:'That classroom felt magical. Super magical.',ctx:'The teacher looked like Ms. Frizzle from The Magic School Bus.',clip:'Magical Classroom'},
+ {id:'dumb-down',t:'identity',f:1,big:1,who:'B',q:'Damn, I gotta dumb myself down to be accepted.',ctx:'“Knowledge is power” was the program’s slogan. Outside it, knowing something others didn’t could cut.',clip:'Knowledge is Power'},
+ {id:'persecuted',t:'identity',f:1,who:'B',q:'You might be persecuted for having knowledge.',ctx:'The moment the slogan flipped: being educated read to others as a slight.',clip:'Knowledge is Power'},
+ {id:'relate',t:'identity',who:'B',q:'I may be smart, but I ain’t trying to be so out of the way that I can’t even relate or talk to folks.',ctx:'Reading and writing before kindergarten, and staying socially sensitive about it.',clip:'Left-Handed Life'},
+ {id:'lefty',t:'identity',who:'B',q:'The first time I realized everybody else wrote with the other hand, I was like: oh, I’m just different.',ctx:'Bumping hands in group work; scissors made for the other hand.',clip:'Left-Handed Life'},
+ {id:'business',t:'identity',f:1,who:'K',q:'Kushim is the business.',ctx:'Troy Bacon around the city, his mother’s name, kept out of respect. Kushim for the work.',clip:'The Evolution of Our Names'},
+ {id:'names',t:'identity',who:'HD',q:'Met me after 2014, you know me as HD. 2010 to 2013, Gucci. Before 2009, Lil Keon from 103rd.',ctx:'A name for every era.',clip:'The Evolution of Our Names'},
+ {id:'three',t:'memory',who:'B',q:'I remember there’s only three Black kids in our class.',ctx:'Tables in little clusters of four, and a friend everyone called Brother Kai.',clip:'A Tale of Three Black Kids'},
+ {id:'blacktop',t:'memory',who:'B',q:'I bled for the blacktop.',ctx:'Summer camp, a ball thrown out, a hula hoop underfoot, the uncapped bleachers: eleven stitches.',clip:'Blacktops, Bleachers and Life Lessons'},
+ {id:'familial',t:'memory',who:'B',q:'That same familial feeling was there. It was a buffer plateau for me, mentally.',ctx:'Second through fourth grade at a new school, alongside its inaugural class.',clip:'Blacktops, Bleachers and Life Lessons'},
+ {id:'lit',t:'memory',big:1,who:'B',q:'Them four years was lit. Every culture you could think of was there.',ctx:'A magnet school with a lot of military families; lumpia on the days people brought food from home.',clip:'Four Lit Years'},
+ {id:'transition',t:'technology',f:1,big:1,who:'K',q:'We are a transition generation. We are at the dawn of technology. We lived through the breakthrough era.',ctx:'Roughly 1985 to 1994: latchkey kids who watched the eighties to learn how to move.',clip:'The Transition Generation'},
+ {id:'typewriter',t:'technology',who:'B',q:'When we got to kindergarten there were no computers in the class. My mom had a typewriter.',ctx:'By first or second grade: two computers per classroom, Windows 95. A computer lab by fourth grade.',clip:'The Transition Generation'},
+ {id:'passions',t:'creativity',who:'B',q:'Everybody would literally feed each other’s passions. Raw passion and creativity.',ctx:'Flipping through the World Book: pick your favourite thing, then learn everything about it.',clip:'Unlocking Passion'},
+ {id:'soulja',t:'creativity',who:'B',q:'We made a record label called Soulja Inc. He drew a tank.',ctx:'In gifted elementary. “You’re going to be the first artist. Sign up for Soulja Inc.”',clip:'Soulja Inc.'},
+ {id:'fruity',t:'creativity',who:'B',q:'Fruity Loops in my house. That’s when we first started. We figured out how to save it on the demo.',ctx:'Producing together before either had a studio.',clip:'Soulja Inc.'},
+ {id:'centered',t:'adulthood',who:'B',q:'Football and sports really was the thing that centered me in high school.',ctx:'The neighbourhood team and early college at once: “the best of both worlds,” and a way to pay for college.',clip:'Football Centered Me'},
+ {id:'pivotal',t:'adulthood',f:1,who:'B',q:'I just think about how much we could have did. Or still do. Right now we hit some pivotal moments.',ctx:'Looking forward from the same conversation.',clip:'Football Centered Me'}];
+const P=[['Has gifted education lost its depth?','Widening access raises a fair question: can programs keep individual attention, real challenge and enrichment as they scale?','education'],
+ ['Intelligence can become a social liability.','What happens when a young person’s ability conflicts with what their social world rewards?','identity'],
+ ['The environment is part of the curriculum.','Teachers, peers, materials and the freedom to experiment may shape a mind as much as the syllabus does.','education'],
+ ['What happens to gifted kids when the support disappears?','The handoff from specialised rooms to ordinary institutions deserves more attention than it gets.','education'],
+ ['We are the transition generation.','People who had an analogue childhood and a digital adulthood hold a distinctive vantage point on technology.','technology'],
+ ['Athletics is a development system.','Sport can supply structure, motivation, belonging, strategy and a route into education.','adulthood'],
+ ['Identity is versioned.','The names we carry through life document our changing relationship to community, ambition and self.','identity'],
+ ['Creative infrastructure begins with friendship.','Shared interests and early collaborations can become the foundation of enterprise.','creativity'],
+ ['Different minds need different interfaces.','Being left-handed in a right-handed classroom is a small, concrete case of how systems accommodate variation.','identity'],
+ ['Academic potential does not guarantee life readiness.','Education also has to reckon with responsibility, pressure and the realities of adulthood.','adulthood']];
+const A={education:[['The Magical Classroom','The gifted pull-out'],['Has Gifted Education Been Watered Down?','Middle school'],['More Students, Less Impact?','Scale'],['College Stress','Is the system broken?']],
+ identity:[['Knowledge Is Power','Don’t dumb down for acceptance'],['The Evolution of Our Names','Kushim Sun Rey and HD'],['Left-Handed Life','Just different']],
+ memory:[['A Tale of Three Black Kids','Clusters of four'],['Blacktops, Bleachers and Life Lessons','Eleven stitches'],['Four Lit Years','Culture, military, food']],
+ technology:[['The Transition Generation','The dawn of technology']],
+ creativity:[['Soulja Inc.','From Fruity Loops to label dreams'],['Unlocking Passion','Encyclopedias and shared obsessions']],
+ adulthood:[['Football Centered Me','Sports and college dreams'],['Becoming a Parent','A story for another sitting']]};
+const V={'The Magical Classroom':'1r-iGb_mSzlZ6zg9EHoVHmwwtIc4yIRrb','Has Gifted Education Been Watered Down?':'1AvzaPj6UaWztnbcj8Xjgn8UQpV-1DQGI','More Students, Less Impact?':'1C8txgk51aL6lzX-J2l7yzCsvTwKlZtts','College Stress':'1va5FLA_vg_0R3NtuwHCO-5luHD5miuQh','Knowledge Is Power':'1m1f6DDrAoQSNTMK5NiKLwJMcPX3UVEnr','The Evolution of Our Names':'1xnYrAdDrSOAiPkSVNYmZNGn5UhhS-F1P','Left-Handed Life':'15fw4AuaakRyw7kai1EGH2BBuTpTsZmSA','A Tale of Three Black Kids':'1ALMnFODV5h3UUyZmlHoEihckHmDbOcQL','Blacktops, Bleachers and Life Lessons':'1zIxrYLfl89poMNzKAYVwq54uumsTKPdP','Four Lit Years':'1iH3HLwaoYJ4peIFx0V2H5sMuxESpghQH','The Transition Generation':'1-tk4MPcK7o0Yad7MKbv43wtrq1tTlSPu','Soulja Inc.':'1ve3-hfa2DeqfEqZxqUwGDyIZD9xw5k4e','Unlocking Passion':'13350Avw3Bf6Q_ZqfWZsM-nPddmeKC6LL','Football Centered Me':'1dC4eccUvKXnpXyva-DJ74U5lRsGP2U4W','Becoming a Parent':'1ANzC3to_rB7g5mD7CDSiBxVNBluVUgih'};
+/* quote clip labels to chapter titles */
+const CL={'Magical Classroom':'The Magical Classroom','College Stress: Is the System Broken?':'College Stress','Gifted Programs: More Students, Less Impact?':'More Students, Less Impact?','Knowledge is Power':'Knowledge Is Power'};
+const chapOf=c=>CL[c]||c;
+const ORDER=Object.keys(A).flatMap(k=>A[k].map(x=>x[0]));
+let cur='all',feat=false;
+/* constellation geometry (percent of the square) */
+const keys=Object.keys(TH),pos={};keys.forEach((k,i)=>{const a=-Math.PI/2+i*2*Math.PI/keys.length;pos[k]=[50+Math.cos(a)*36,50+Math.sin(a)*36,a]});
+const sky=$('sky'),svg=$('lines');
+function drawLines(){let h='';
+  keys.forEach((k,i)=>{const [x,y]=pos[k],nx=pos[keys[(i+1)%keys.length]];h+=`<line x1="50" y1="50" x2="${x}" y2="${y}" stroke="${TH[k].c}" stroke-opacity="${cur==='all'||cur===k?.55:.12}" stroke-width=".35"/>`;
+    h+=`<line x1="${x}" y1="${y}" x2="${nx[0]}" y2="${nx[1]}" stroke="rgba(239,233,223,.12)" stroke-width=".25" stroke-dasharray="1 1.4"/>`;
+    const n=A[k].length;A[k].forEach((_,j)=>{const b=pos[k][2]+(j-(n-1)/2)*.32,r=48,cx=50+Math.cos(b)*r,cy=50+Math.sin(b)*r;
+      h+=`<line x1="${x}" y1="${y}" x2="${cx}" y2="${cy}" stroke="${TH[k].c}" stroke-opacity="${cur===k?.7:.18}" stroke-width=".25"/><circle cx="${cx}" cy="${cy}" r="${cur===k?1.5:1}" fill="${TH[k].c}" fill-opacity="${cur==='all'||cur===k?.95:.25}"><title>${A[k][j][0]}</title></circle>`})});
+  /* proposition links between themes */
+  const pairs=[['education','identity'],['identity','creativity'],['technology','education'],['adulthood','education'],['memory','identity']];
+  pairs.forEach(([a,b])=>{const [x1,y1]=pos[a],[x2,y2]=pos[b];h+=`<path d="M${x1} ${y1} Q 50 50 ${x2} ${y2}" fill="none" stroke="rgba(233,138,58,${cur==='all'||cur===a||cur===b?.35:.08})" stroke-width=".3"/>`});
+  svg.innerHTML=h}
+keys.forEach(k=>{const b=document.createElement('button');b.type='button';b.className='node';b.dataset.k=k;b.style.setProperty('--c',TH[k].c);b.style.left=pos[k][0]+'%';b.style.top=pos[k][1]+'%';b.textContent=TH[k].n;b.setAttribute('aria-pressed','false');sky.appendChild(b)});
+sky.addEventListener('click',e=>{const b=e.target.closest('.node');if(b)setTheme(cur===b.dataset.k?'all':b.dataset.k)});
+$('core').onclick=()=>setTheme('all');
+function panel(){const p=$('panel');
+  if(cur==='all'){document.documentElement.style.setProperty('--acc','var(--sun)');p.innerHTML=`<span class="code">Six themes · fifteen chapters</span><h3>The whole conversation</h3><p>Choose a node to follow one thread through the quotables, the hot takes and the archive.</p><div class="counts"><div><b>${Q.length}</b>Quotables</div><div><b>${P.length}</b>Hot takes</div><div><b>15</b>Chapters</div></div>`;return}
+  const t=TH[cur];document.documentElement.style.setProperty('--acc',t.c);
+  p.innerHTML=`<span class="code" style="color:${t.c}">Theme</span><h3>${t.n}</h3><p>${t.d}</p><div class="counts"><div><b>${Q.filter(x=>x.t===cur).length}</b>Quotables</div><div><b>${P.filter(x=>x[2]===cur).length}</b>Hot takes</div><div><b>${A[cur].length}</b>Chapters</div></div><ul>${A[cur].map(([a,b])=>`<li><button type="button" data-watch="${a}">▶ ${a}</button><span>${b}</span></li>`).join('')}</ul><p style="margin:14px 0 0"><a class="btn" href="#quotables" style="min-height:40px;font-size:14px">Read the ${t.n.toLowerCase()} quotables ↓</a></p>`}
+function setTheme(k){cur=k;feat=false;document.querySelectorAll('.node').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));drawLines();panel();renderWall();renderProps();renderArch();
+  document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===k||(k==='all'&&b.dataset.f==='all')))}
+/* quotables */
+$('chips').innerHTML=[['all','All','#efe9df'],['featured','Featured','#e98a3a'],...keys.map(k=>[k,TH[k].n,TH[k].c])].map(([k,l,c])=>`<button type="button" data-f="${k}" aria-pressed="${k==='all'}"><i style="background:${c}"></i>${l}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f==='featured'){feat=true;cur='all';document.querySelectorAll('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.node').forEach(n=>n.setAttribute('aria-pressed','false'));drawLines();panel();renderWall();renderProps();renderArch();return}feat=false;setTheme(b.dataset.f)});
+function renderWall(){const list=Q.filter(x=>feat?x.f:(cur==='all'||x.t===cur));
+  $('wall').innerHTML=list.map(x=>{const c=TH[x.t].c;return `<article class="card${x.f?' feat':''}" id="q-${x.id}"><div class="in">
+   <div class="face front"><div class="tag"><span style="color:${c}">${TH[x.t].n}</span>${x.f?'<span style="color:var(--sun)">Featured</span>':''}</div>
+    <p class="q${x.big?' l':''}">“${x.q}”</p><span class="by">${WHO[x.who]}</span>
+    <div class="acts"><button type="button" class="watch" data-watch="${chapOf(x.clip)}" data-q="${x.id}">▶ Watch</button><button type="button" data-flip aria-label="Show the context for this quote">Context ↻</button><button type="button" data-copy="${x.id}">Copy link</button></div></div>
+   <div class="face back" aria-hidden="true"><div class="tag"><span style="color:${c}">Context</span></div><p>${x.ctx}</p><span class="clip">Chapter: ${x.clip}</span>
+    <div class="acts"><button type="button" data-flip aria-label="Back to the quote">↺ Quote</button></div></div></div></article>`}).join('');hl()}
+function hl(){document.querySelectorAll('.card').forEach(c=>c.classList.toggle('lit',location.hash.startsWith('#q-')&&'#'+c.id===location.hash))}
+const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1800)};
+$('wall').addEventListener('click',e=>{const fl=e.target.closest('[data-flip]'),cp=e.target.closest('[data-copy]');
+  if(fl){const c=fl.closest('.card'),on=!c.classList.contains('flip');c.classList.toggle('flip',on);c.querySelector('.front').setAttribute('aria-hidden',on);c.querySelector('.back').setAttribute('aria-hidden',!on);const t=c.querySelector(on?'.back [data-flip]':'.front [data-flip]');setTimeout(()=>t&&t.focus(),on?300:0)}
+  if(cp){const u=location.href.split('#')[0]+'#q-'+cp.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Link copied'),()=>toast(u));history.replaceState(null,'','#q-'+cp.dataset.copy);hl()}});
+/* propositions */
+function renderProps(){$('props').innerHTML=P.map(([h,p,t],i)=>`<article class="prop${cur!=='all'&&cur!==t?' dimmed':''}" style="--c:${TH[t].c}"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${h}</h3><p>${p}</p><span class="t">${TH[t].n}</span></article>`).join('')}
+/* archive */
+function renderArch(){$('arch').innerHTML=keys.map(k=>`<section class="shelf${cur!=='all'&&cur!==k?' dimmed':''}" style="--c:${TH[k].c}"><h3>${TH[k].n}<span>${A[k].length} ${A[k].length>1?'clips':'clip'}</span></h3><ol>${A[k].map(([a,b])=>`<li><button type="button" data-watch="${a}" aria-label="Watch ${a}"><i>▶</i>${a}<span>${b}</span></button></li>`).join('')}</ol></section>`).join('')}
+/* player */
+const D=$('player');let pi=0;
+function play(title,qid){const id=V[title];if(!id)return;pi=ORDER.indexOf(title);
+  $('plT').textContent=title;$('plF').innerHTML=`<iframe src="https://drive.google.com/file/d/${id}/preview" allow="autoplay; fullscreen" allowfullscreen title="CHOPS chapter: ${title}"></iframe>`;
+  const q=qid?Q.find(x=>x.id===qid):Q.find(x=>chapOf(x.clip)===title);$('plQ').innerHTML=q?`“${q.q}”`:'';
+  $('plOpen').href=`https://drive.google.com/file/d/${id}/view`;$('plN').textContent=`Chapter ${pi+1} of ${ORDER.length}`;
+  $('plPrev').disabled=pi<=0;$('plNext').disabled=pi>=ORDER.length-1;if(!D.open)D.showModal();
+  if(/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname)){try{navigator.sendBeacon&&navigator.sendBeacon('/api/event',new Blob([JSON.stringify({e:'film_play',k:'chops-'+(pi+1),src:sessionStorage.getItem('kz-src')||'direct'})],{type:'application/json'}))}catch(e){}}}
+document.addEventListener('click',e=>{const w=e.target.closest('[data-watch]');if(w){e.preventDefault();play(w.dataset.watch,w.dataset.q)}});
+$('plX').onclick=()=>D.close();D.addEventListener('close',()=>{$('plF').innerHTML=''});
+D.addEventListener('click',e=>{if(e.target===D)D.close()});
+$('plPrev').onclick=()=>pi>0&&play(ORDER[pi-1]);$('plNext').onclick=()=>pi<ORDER.length-1&&play(ORDER[pi+1]);
+$('tick').innerHTML=(a=>[...a,...a])(Q.filter(x=>x.f)).map(x=>`<span><b>“</b>${x.q}<b>”</b></span>`).join('');
+setTheme('all');
+if(location.hash.startsWith('#q-')){const c=document.querySelector(location.hash);if(c)setTimeout(()=>c.scrollIntoView({block:'center'}),200)}
+addEventListener('hashchange',hl);
+if(/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname)){try{const src=sessionStorage.getItem('kz-src')||'direct',seen=JSON.parse(sessionStorage.getItem('kz-ev')||'[]');
+  if(!seen.includes('case_view:chops')){seen.push('case_view:chops');sessionStorage.setItem('kz-ev',JSON.stringify(seen));navigator.sendBeacon&&navigator.sendBeacon('/api/event',new Blob([JSON.stringify({e:'case_view',k:'chops',src})],{type:'application/json'}))}}catch(e){}}
+}
+</script>
+</body>
+</html>

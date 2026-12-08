@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>KZSHXM Studio Desk</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;--bg:#0c0b0a;--panel:#161412;--ink:#efe9df;--dim:#a39c91;--line:rgba(239,233,223,.13);--sun:#e98a3a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:32px max(5vw,16px) 64px}
+h1{font-size:34px;letter-spacing:-.03em;margin:0 0 6px}
+h2{font-size:22px;margin:36px 0 12px}
+p{color:var(--dim);margin:0 0 16px}
+form{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+input{flex:1 1 260px;font:16px Inter,system-ui,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+button.ghost{background:none;color:var(--ink);border-color:var(--line)}
+button.del{background:none;color:#f2a0a0;border-color:rgba(242,160,160,.4);min-height:36px;padding:0 14px;font-size:13.5px}
+ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+li{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.m{color:var(--dim);font-size:14px}
+.t{white-space:pre-wrap;margin:8px 0 10px}
+a{color:var(--sun)}
+.st{font-size:14px;color:var(--dim)}
+.funnel{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.funnel>div{border:1px solid rgba(239,233,223,.14);border-radius:14px;padding:14px}
+.funnel b{display:block;font-size:28px;line-height:1.1}
+.funnel ul{list-style:none;margin:8px 0 0;padding:0;font-size:13px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Studio desk</h1>
+  <p>Intake requests and message-board posts from kzshxm.vercel.app. Enter the ADMIN_TOKEN you set in Vercel. It stays in this browser tab only.</p>
+  <form id="f"><input id="tok" type="password" placeholder="Admin token" autocomplete="current-password" aria-label="Admin token"><button type="submit">Open desk</button><button class="ghost" type="button" id="out">Sign out</button></form>
+  <p class="st" id="st" role="status"></p>
+  <h2>Funnel <span class="m">since counters began · one count per visitor session</span></h2><div id="funnel" class="funnel"></div>
+  <h2>Intake requests <span class="m" id="ic"></span></h2><ol id="intake"></ol>
+  <h2>Board posts <span class="m" id="bc"></span></h2><ol id="board"></ol>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const when=t=>new Date(t).toLocaleString(undefined,{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'});
+let tok='';try{tok=sessionStorage.getItem('kz-admin')||''}catch(e){}
+async function call(method,q=''){const r=await fetch('/api/admin'+q,{method,headers:{Authorization:'Bearer '+tok},cache:'no-store'});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('Error '+r.status));return j}
+async function load(){if(!tok){$('st').textContent='Enter your token to open the desk.';return}
+  $('st').textContent='Loading…';
+  try{const j=await call('GET');$('st').textContent='Updated '+when(Date.now())+'.';
+    const S=j.stats||{},sum=o=>Object.values(o||{}).reduce((a,b)=>a+b,0),top=o=>Object.entries(o||{}).sort((a,b)=>b[1]-a[1]).slice(0,4);
+    const LBL=[['visit','Visits'],['case_view','Case opens'],['demo_open','Demo opens'],['film_play','Film plays'],['tour_play','Tours played'],['resume_open','Résumé opens'],['inquiry_start','Inquiries started'],['inquiry_submit','Inquiries sent']];
+    $('funnel').innerHTML=LBL.map(([k,l])=>{const s=S[k]||{},rows=top(k==='visit'||k==='resume_open'?s.src:s.by);return `<div><span class="m">${l}</span><b>${sum(s.by)}</b><ul>${rows.map(([n,c])=>`<li>${esc(n)} · ${c}</li>`).join('')}</ul></div>`}).join('');
+    $('ic').textContent='('+j.intake.length+')';$('bc').textContent='('+j.board.length+')';
+    $('intake').innerHTML=j.intake.length?j.intake.map(r=>`<li><div class="top"><b>${esc(r.name)}${r.org?' · '+esc(r.org):''}</b><span class="m">${esc(when(r.at))}</span></div><div class="m">${esc(r.need)}${r.source&&r.source!=='contact'?' · from '+esc(r.source):''}${r.ref?' · via '+esc(r.ref):''} · ${esc(r.timeline||'No timeline')} · ${esc(r.budget||'Budget open')}</div><div class="t">${esc(r.details)}</div><div class="top"><a href="mailto:${encodeURIComponent(r.email)}?subject=${encodeURIComponent('Re: '+r.need)}">${esc(r.email)}</a><button class="del" data-l="intake" data-id="${esc(r.id)}">Delete</button></div></li>`).join(''):'<li class="m">No requests yet.</li>';
+    $('board').innerHTML=j.board.length?j.board.map(p=>`<li><div class="top"><b>${esc(p.name)}</b><span class="m">${esc(when(p.at))}</span></div><div class="t">${esc(p.text)}</div><button class="del" data-l="board" data-id="${esc(p.id)}">Remove from board</button></li>`).join(''):'<li class="m">No posts yet.</li>';
+  }catch(e){$('st').textContent=e.message==='Not authorized.'?'That token didn’t work.':e.message}}
+$('f').addEventListener('submit',e=>{e.preventDefault();tok=$('tok').value.trim();try{sessionStorage.setItem('kz-admin',tok)}catch(x){}$('tok').value='';load()});
+$('out').onclick=()=>{tok='';try{sessionStorage.removeItem('kz-admin')}catch(x){}$('intake').innerHTML='';$('board').innerHTML='';$('ic').textContent='';$('bc').textContent='';$('st').textContent='Signed out.'};
+document.addEventListener('click',async e=>{const b=e.target.closest('.del');if(!b)return;
+  if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='Click again to confirm';setTimeout(()=>{b.dataset.armed='';b.textContent=b.dataset.l==='board'?'Remove from board':'Delete'},4000);return}
+  b.disabled=true;try{await call('DELETE','?'+b.dataset.l+'='+encodeURIComponent(b.dataset.id));load()}catch(err){b.disabled=false;b.textContent='Failed: '+err.message}});
+load();
+}
+</script>
+</body>
+</html>
