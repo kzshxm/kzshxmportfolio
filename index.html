@@ -101,7 +101,11 @@ h2[data-chap]::before{content:attr(data-chap);display:block;font:500 12.5px/1 va
 .wm{display:inline-block;height:26px;aspect-ratio:580/243;background:var(--bone);-webkit-mask:url(img/logo/wordmark.png) center/contain no-repeat;mask:url(img/logo/wordmark.png) center/contain no-repeat}
 @media(prefers-reduced-motion:reduce){.m1,.hz i{animation:none}}
 .hero h1 span{color:var(--dim)}
-.who{font-size:15px;color:var(--dim);margin:0}.who b{color:var(--bone);font-weight:500}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0;font:500 12px/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.who b{color:var(--bone);font-weight:500}
+.who i{width:34px;height:1px;background:linear-gradient(90deg,var(--sun),rgba(233,138,58,0))}
+.who .sep{color:rgba(239,233,223,.28);letter-spacing:0}
+@media(max-width:560px){.who{font-size:11px;letter-spacing:.14em;gap:6px 10px}.who b{flex-basis:100%}.who i{display:none}}
 .lede{font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#cfc8bc;max-width:33em}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .orbit{position:relative;height:100%;min-height:520px;margin-right:calc(-1*max(5vw,16px))}
@@ -130,7 +134,7 @@ h2[data-chap]::before{content:attr(data-chap);display:block;font:500 12.5px/1 va
   <div class="wrap">
     <div class="hero-in">
       <div>
-        <p class="who"><b>Troy “Kushim” Bacon</b> &nbsp;Creative technologist, Jacksonville</p>
+        <p class="who"><b>Troy “Kushim” Bacon</b><i aria-hidden="true"></i><span>Creative technologist</span><span class="sep" aria-hidden="true">/</span><span>Jacksonville, FL</span></p>
         <figure class="motto">
           <blockquote><p class="mt"><span class="m1">The Sky</span> <span class="hz" aria-hidden="true"><i></i></span><span class="m2" data-t="Is The Basement.">Is The Basement.</span></p></blockquote>
           <figcaption><span class="wm" role="img" aria-label="KZSHXM"></span><span>The studio motto</span></figcaption>
