@@ -1,5 +1,4 @@
 .vercel
-node_modules
 .env*
+node_modules
 .DS_Store
-*.zip

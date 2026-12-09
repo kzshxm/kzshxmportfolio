@@ -58,7 +58,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .nav{position:sticky;top:0;z-index:50;background:rgba(12,11,10,.78);color:var(--bone);backdrop-filter:saturate(1.4) blur(18px);-webkit-backdrop-filter:saturate(1.4) blur(18px);border-bottom:1px solid rgba(239,233,223,.09)}
 .nav-in{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px);display:flex;align-items:center;gap:20px;min-height:60px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 15px/1 var(--disp);letter-spacing:.32em;flex:none}
-.brand svg{width:24px;height:24px}
+.brand svg{width:22px;height:24px;color:var(--bone)}
 .links{display:flex;gap:4px;margin-left:auto}
 .links a{text-decoration:none;font-size:14px;color:var(--dim);padding:10px 12px;border-radius:999px;white-space:nowrap;flex:none}
 .links a:hover{color:var(--bone)}
@@ -72,7 +72,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 </style>
 <header class="nav">
   <div class="nav-in">
-    <a class="brand" href="#top" aria-label="KZSHXM home"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="3.4" fill="#e98a3a"/><circle cx="19.07" cy="4.93" r="1.9" fill="currentColor"/></svg>KZSHXM</a>
+    <a class="brand" href="#top" aria-label="KZSHXM home"><svg viewBox="0 0 593 634" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M6,571 6,623 10,627 581,627 586,622 586,572 581,567 11,567Z M239,336 237,338 237,551 354,551 354,337 351,335Z M173,301 70,551 173,551Z M418,300 418,551 521,551Z M190,266 190,551 221,550 221,334 229,323 238,319 353,319 361,322 367,328 371,337 371,551 402,551 402,266Z M296,4 195,249 397,249Z"/></svg>KZSHXM</a>
     <nav class="links scroll" aria-label="Sections"><a href="#work">Work</a><a href="#motion">Studio</a><a href="#practice">About</a><a href="#record">Experience</a><a href="resume.html">Résumé</a><a href="#contact">Contact</a></nav>
     <button class="kbtn" type="button" id="kOpen" aria-label="Search the site (press /)" title="Search the site ( / )"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
     <a class="btn solid" href="#contact">Start a project</a>
@@ -85,7 +85,21 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 h2[data-chap]::before{content:attr(data-chap);display:block;font:500 12.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--clay);margin-bottom:16px}
 .night h2[data-chap]::before,.trio-b h2[data-chap]::before{color:var(--sun)}
 .hero-in{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:24px;align-items:center;min-height:min(78svh,760px)}
-.hero h1{font-size:clamp(44px,6.1vw,92px);font-weight:600;letter-spacing:-.045em;line-height:.98;margin:18px 0 26px}
+.hero h1{font-size:clamp(28px,2.9vw,42px);font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:26px 0 16px}
+.motto{margin:22px 0 0}
+.motto blockquote{margin:0}
+.mt{margin:0;font:700 clamp(46px,5.4vw,82px)/.9 var(--disp);letter-spacing:-.05em}
+.mt>span{display:block}
+.m1{background:linear-gradient(180deg,#fff7ea 0%,#f6c98a 38%,#e98a3a 72%,#a9441d 100%);background-size:100% 220%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:dusk 9s ease-in-out infinite alternate;padding-bottom:.06em}
+@keyframes dusk{from{background-position:0 0}to{background-position:0 100%}}
+.hz{position:relative;height:2px;margin:.14em 0 .2em;background:linear-gradient(90deg,transparent,rgba(233,138,58,.55) 14%,#ffd9a8 50%,rgba(233,138,58,.55) 86%,transparent);box-shadow:0 0 18px rgba(233,138,58,.55);max-width:11.5em}
+.hz i{position:absolute;left:62%;top:0;width:.36em;height:.36em;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff3dc,#e98a3a 62%,#a9441d);transform:translate(-50%,-50%);box-shadow:0 0 24px 6px rgba(233,138,58,.45);clip-path:inset(0 0 50% 0);animation:sink 7s ease-in-out infinite alternate}
+@keyframes sink{from{transform:translate(-50%,-78%)}to{transform:translate(-50%,-50%)}}
+.m2{position:relative;color:var(--bone)}
+.m2::after{content:attr(data-t);position:absolute;left:0;top:100%;transform:scaleY(-1);transform-origin:center;color:var(--bone);opacity:.16;-webkit-mask-image:linear-gradient(0deg,rgba(0,0,0,.9),transparent 62%);mask-image:linear-gradient(0deg,rgba(0,0,0,.9),transparent 62%);pointer-events:none;filter:blur(.6px)}
+.motto figcaption{display:flex;align-items:center;gap:14px;margin-top:clamp(40px,4.4vw,62px);font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.wm{display:inline-block;height:26px;aspect-ratio:580/243;background:var(--bone);-webkit-mask:url(img/logo/wordmark.png) center/contain no-repeat;mask:url(img/logo/wordmark.png) center/contain no-repeat}
+@media(prefers-reduced-motion:reduce){.m1,.hz i{animation:none}}
 .hero h1 span{color:var(--dim)}
 .who{font-size:15px;color:var(--dim);margin:0}.who b{color:var(--bone);font-weight:500}
 .lede{font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#cfc8bc;max-width:33em}
@@ -117,6 +131,10 @@ h2[data-chap]::before{content:attr(data-chap);display:block;font:500 12.5px/1 va
     <div class="hero-in">
       <div>
         <p class="who"><b>Troy “Kushim” Bacon</b> &nbsp;Creative technologist, Jacksonville</p>
+        <figure class="motto">
+          <blockquote><p class="mt"><span class="m1">The Sky</span><span class="hz" aria-hidden="true"><i></i></span><span class="m2" data-t="Is The Basement.">Is The Basement.</span></p></blockquote>
+          <figcaption><span class="wm" role="img" aria-label="KZSHXM"></span><span>The studio motto</span></figcaption>
+        </figure>
         <h1>One operator.<br><span>Four working worlds.</span></h1>
         <p class="lede">Software for the cargo floor. A campaign from the kabaddi court. A Jacksonville film told in three taps. One habit runs through all of it: ask what the next person needs, then build that.</p>
         <div class="ctas"><a class="btn solid" href="work/loadline.html">Try the cargo planner</a><a class="btn" href="resume.html">View résumé</a><button class="btn tourbtn" type="button" data-tour="">▶ Make me a 45-second tour</button></div>
@@ -821,7 +839,10 @@ dialog#lb::backdrop{background:rgba(8,7,6,.78);backdrop-filter:blur(10px)}
 .inbox li b{font:600 17px var(--disp)}
 .inbox li .m{color:var(--dim);font-size:13.5px;margin:2px 0 8px}
 .inbox li p{margin:0;white-space:pre-wrap;color:#e3ddd2}
-.end{padding-block:0 32px}.foot{padding-top:24px;border-top:1px solid rgba(239,233,223,.12);display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;color:var(--dim);font-size:14px}
+.end{padding-block:0 32px}.foot-mark{display:flex;flex-direction:column;align-items:center;gap:18px;padding:12px 0 44px;text-align:center}
+.foot-mark .lk{width:96px;aspect-ratio:593/936;background:var(--bone);-webkit-mask:url(img/logo/lockup.png) center/contain no-repeat;mask:url(img/logo/lockup.png) center/contain no-repeat}
+.foot-mark p{margin:0;font:600 clamp(18px,2vw,24px)/1.2 var(--disp);letter-spacing:-.02em;color:var(--sun)}
+.foot{padding-top:24px;border-top:1px solid rgba(239,233,223,.12);display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;color:var(--dim);font-size:14px}
 @media(max-width:900px){.c-g{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.intake{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -876,7 +897,7 @@ dialog#lb::backdrop{background:rgba(8,7,6,.78);backdrop-filter:blur(10px)}
     </div>
   </div>
 </section>
-<footer class="band night end"><div class="wrap"><div class="foot"><span>© 2026 Troy “Kushim” Bacon · KZSHXM</span><a href="resume.html" style="color:inherit">Résumé</a><span>Concept and self-initiated work is labeled on every case.</span><a href="#top" style="color:inherit">Back to top ↑</a></div></div></footer>
+<footer class="band night end"><div class="wrap"><div class="foot-mark"><span class="lk" role="img" aria-label="KZSHXM logo"></span><p>The Sky Is The Basement.</p></div><div class="foot"><span>© 2026 Troy “Kushim” Bacon · KZSHXM</span><a href="resume.html" style="color:inherit">Résumé</a><span>Concept and self-initiated work is labeled on every case.</span><a href="#top" style="color:inherit">Back to top ↑</a></div></div></footer>
 
 <dialog id="tour" aria-label="A 45-second tour">
   <div class="tr-top"><div class="tr-bars" id="trBars"></div><div class="tr-meta"><span id="trName">Make me a 45-second tour</span><span class="tr-btns"><button type="button" id="trPause" aria-label="Pause">❚❚</button><button type="button" id="trMute" aria-label="Mute">🔊</button><button type="button" id="trX" aria-label="Close the tour">✕</button></span></div></div>
